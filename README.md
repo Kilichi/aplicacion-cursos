@@ -66,7 +66,7 @@ npm run dev               # http://localhost:3010
 
 ## 🔀 Ramas utilizadas
 
-- `main`: rama principal (versión entregada)
+- `master`: rama principal (versión entregada)
 - `develop`: rama de integración
 - `feature/courses-ibai`: base del proyecto + Cursos (Ibai)
 - `feature/users-jose`: Usuarios + Seeds (Jose)
@@ -80,7 +80,7 @@ npm run dev               # http://localhost:3010
 - Cada miembro trabajó en su propia rama `feature/...` y la integraba en `develop` con `merge --no-ff` cuando su parte funcionaba.
 - Antes de seguir trabajando, cada uno actualizaba su rama con `git merge develop` (por ejemplo, Matrículas necesitaba los services de Cursos y Usuarios).
 - Los commits cierran las issues con `Closes #N`.
-- Cuando todo funcionó en `develop`, se hizo el merge final a `main`.
+- Cuando todo funcionó en `develop`, se hizo el merge final a `master`.
 - El flujo está documentado en [docs/FLUJO_GIT.md](docs/FLUJO_GIT.md).
 
 ---
@@ -90,12 +90,12 @@ npm run dev               # http://localhost:3010
 Resultado de `git shortlog --summary --numbered --all`:
 
 ```
-     6	Jose Poveda
-     5	Rotver
+     9	Jose Poveda
+     9	Alejandro Sanchiz (Rotver + alesandia)
      4	Ibai Hernandez Ruiz
 ```
 
-> Estadísticas antes de aceptar los Pull Requests. Se actualizarán tras el merge final a `main`.
+> `git shortlog --summary --numbered --all` agrupa las dos identidades de Git de Jose (`jospovsab@alu.edu.gva.es` + `75023397+Kilichi@users.noreply.github.com`) y las dos de Alejandro (`Rotver` + `alesandia`).
 
 ---
 
@@ -105,7 +105,7 @@ Resultado de `git shortlog --summary --numbered --all`:
   - Creó el repositorio, la estructura base vacía, el `.env`/`example.env` y las issues.
   - Modelo, service, controller, rutas y vistas de **Usuarios** (DNI único, perfiles).
   - **Seeds** de cursos, usuarios y matrículas (`npm run seed`).
-  - Documentó el flujo de Git y las plantillas de issues/PR. Merge final a `main`.
+  - Documentó el flujo de Git y las plantillas de issues/PR. Merge final a `master`.
 
 - **Ibai Hernandez Ruiz**:
   - `index.js`, conexión con MongoDB, menú de navegación, página de inicio, vista de error y `styles.css`.
@@ -148,4 +148,5 @@ Probado a mano desde las vistas con MongoDB local, después de `npm run seed`:
 - Inicio del proyecto (reparto e issues): 19/11/2026
 - Estructura base en el repositorio: 23/11/2026
 - Primer merge a develop: 25/11/2026
-- Finalización (merge a main): 25/11/2026
+- Integración de estilos (PR #20): 09/12/2026
+- Finalización (merge de `develop` a `master`): 09/12/2026

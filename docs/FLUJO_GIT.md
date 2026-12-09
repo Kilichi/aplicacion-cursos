@@ -4,7 +4,7 @@
 
 | Rama | Uso |
 |------|-----|
-| `main` | Versión estable que se entrega. Sólo recibe merges desde `develop`. |
+| `master` | Versión estable que se entrega. Sólo recibe merges desde `develop`. |
 | `develop` | Integración: aquí se juntan las ramas `feature/*` cuando funcionan. |
 | `feature/courses-ibai` | Base del proyecto + módulo Cursos (Ibai). |
 | `feature/users-jose` | Módulo Usuarios + Seeds (Jose). |
