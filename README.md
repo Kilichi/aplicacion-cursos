@@ -71,6 +71,7 @@ npm run dev               # http://localhost:3010
 - `feature/courses-ibai`: base del proyecto + Cursos (Ibai)
 - `feature/users-jose`: Usuarios + Seeds (Jose)
 - `feature/enrollments-alejandro`: Matrículas + README (Alejandro)
+- `feature/style`: rediseño de estilos y alertas de confirmación (PR #20).
 
 ---
 
@@ -135,7 +136,7 @@ Probado a mano desde las vistas con MongoDB local, después de `npm run seed`:
 
 ## 🧠 Lecciones aprendidas
 
-- Trabajar con ramas `feature/*` + `develop` + `main` evita pisarse el trabajo.
+- Trabajar con ramas `feature/*` + `develop` + `master` evita pisarse el trabajo.
 - Hay que integrar pronto en `develop` lo que otros necesitan (los services de cursos y usuarios para las matrículas).
 - `populate` de Mongoose permite mostrar los datos reales de las referencias en lugar de los ObjectId.
 - Las restricciones de datos se pueden poner en el modelo (índices únicos) y además comprobarlas en el service para dar mensajes claros.
