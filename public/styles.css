@@ -1,39 +1,211 @@
 /* ==========================================
-   Variables y Estilos Globales
+   Design tokens — Tema claro (por defecto)
    ========================================== */
 :root {
-    --primary: #4f46e5;
-    --primary-hover: #4338ca;
-    --bg-color: #f8fafc;
-    --card-bg: #ffffff;
-    --text-main: #1e293b;
-    --text-muted: #64748b;
-    --border-color: #e2e8f0;
-    --error-color: #ef4444;
+    --primary: #1d4ed8;
+    --primary-hover: #1e40af;
+    --primary-soft: #dbeafe;
+    --primary-ring: rgba(37, 99, 235, 0.18);
+    --primary-shadow: rgba(37, 99, 235, 0.24);
+    --on-primary: #ffffff;
+
+    --bg-color: #eaf5ef;
+    --bg-glow: rgba(37, 99, 235, 0.12);
+    --surface: #f7fffa;
+    --surface-alt: #e6f6ec;
+    --surface-hover: #d7f0e1;
+    --input-bg: #f9fffc;
+
+    --text-main: #0b2e1f;
+    --text-muted: #3f6b57;
+    --border: #b3d9c3;
+
+    --danger: #dc2626;
+    --danger-hover: #b91c1c;
+    --on-danger: #ffffff;
+    --warning: #b45309;
+    --warning-hover: #92400e;
+    --on-warning: #ffffff;
+    --neutral: #3f6b57;
+    --neutral-hover: #0b2e1f;
+    --on-neutral: #ffffff;
+
+    --error-color: #dc2626;
+    --error-hover: #b91c1c;
+    --alert-bg: #fef2f2;
+    --alert-text: #991b1b;
+    --alert-border: #fecaca;
+
+    --badge-bg: #dbeafe;
+    --badge-text: #1d4ed8;
+    --pendiente-bg: #fef3c7;
+    --pendiente-text: #92400e;
+    --confirmada-bg: #dcfce7;
+    --confirmada-text: #166534;
+    --cancelada-bg: #fee2e2;
+    --cancelada-text: #991b1b;
+
+    --shadow: 0 8px 24px -12px rgba(11, 46, 31, 0.24), 0 0 0 1px rgba(37, 99, 235, 0.05);
+    --shadow-hover: 0 12px 30px -10px rgba(11, 46, 31, 0.32);
+    --nav-bg: rgba(247, 255, 250, 0.86);
+    --scanline: rgba(11, 46, 31, 0.045);
+    --banner-bg: linear-gradient(135deg, #dbeafe 0%, #dcfce7 50%, #ecfeff 100%);
+
+    --pixel-1: #1d4ed8;
+    --pixel-2: #0891b2;
+    --pixel-3: #16a34a;
+    --pixel-plus: #3f6b57;
+
+    --matrix-tinta: 37, 99, 235;
+    --matrix-brillo: 147, 197, 253;
+
+    --radius-sm: 2px;
+    --radius-md: 4px;
+    --radius-lg: 6px;
+    color-scheme: light;
+}
+
+/* ==========================================
+   Design tokens — Tema oscuro
+   ========================================== */
+:root[data-theme="dark"] {
+    --primary: #22c55e;
+    --primary-hover: #4ade80;
+    --primary-soft: rgba(34, 197, 94, 0.14);
+    --primary-ring: rgba(34, 197, 94, 0.24);
+    --primary-shadow: rgba(34, 197, 94, 0.28);
+    --on-primary: #03140a;
+
+    --bg-color: #020b06;
+    --bg-glow: rgba(34, 197, 94, 0.14);
+    --surface: #061a10;
+    --surface-alt: #082416;
+    --surface-hover: #0c301e;
+    --input-bg: #03110a;
+
+    --text-main: #c6ffd9;
+    --text-muted: #6bbf8c;
+    --border: #14532d;
+
+    --danger: #f87171;
+    --danger-hover: #ef4444;
+    --on-danger: #1a0505;
+    --warning: #fbbf24;
+    --warning-hover: #f59e0b;
+    --on-warning: #1a1205;
+    --neutral: #166534;
+    --neutral-hover: #22c55e;
+    --on-neutral: #dcfce7;
+
+    --error-color: #f87171;
+    --error-hover: #ef4444;
+    --alert-bg: rgba(248, 113, 113, 0.1);
+    --alert-text: #fca5a5;
+    --alert-border: rgba(248, 113, 113, 0.32);
+
+    --badge-bg: rgba(34, 197, 94, 0.14);
+    --badge-text: #86efac;
+    --pendiente-bg: rgba(251, 191, 36, 0.14);
+    --pendiente-text: #fcd34d;
+    --confirmada-bg: rgba(34, 197, 94, 0.16);
+    --confirmada-text: #86efac;
+    --cancelada-bg: rgba(248, 113, 113, 0.14);
+    --cancelada-text: #fca5a5;
+
+    --shadow: 0 0 0 1px rgba(34, 197, 94, 0.12), 0 12px 32px -12px rgba(0, 0, 0, 0.8);
+    --shadow-hover: 0 0 0 1px rgba(34, 197, 94, 0.28), 0 18px 40px -14px rgba(0, 0, 0, 0.9);
+    --nav-bg: rgba(2, 11, 6, 0.86);
+    --scanline: rgba(134, 239, 172, 0.045);
+    --banner-bg: linear-gradient(135deg, rgba(34, 197, 94, 0.16), rgba(8, 145, 178, 0.14), rgba(37, 99, 235, 0.16));
+
+    --pixel-1: #22c55e;
+    --pixel-2: #38bdf8;
+    --pixel-3: #4ade80;
+    --pixel-plus: #6bbf8c;
+
+    --matrix-tinta: 34, 197, 94;
+    --matrix-brillo: 187, 247, 208;
+    color-scheme: dark;
+}
+
+/* ==========================================
+   Global
+   ========================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
 }
 
 body {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    position: relative;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     background-color: var(--bg-color);
+    background-image:
+        repeating-linear-gradient(to bottom, transparent 0 3px, var(--scanline) 3px 4px),
+        radial-gradient(circle at 50% -10%, var(--bg-glow), transparent 55%);
     color: var(--text-main);
+    letter-spacing: 0.01em;
     margin: 0;
-    padding: 40px 20px;
+    padding: 0 20px 24px;
     display: flex;
     flex-direction: column;
     align-items: center;
     min-height: 100vh;
-    box-sizing: border-box;
+    transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 /* ==========================================
-   Tipografía Común
+   Fondo Matrix: código en cascada (detrás del contenido)
+   ========================================== */
+.fondo-matrix {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.32;
+}
+
+:root[data-theme="dark"] .fondo-matrix {
+    opacity: 0.42;
+}
+
+/* Animaciones de entrada */
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cursor-parpadeo {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+h1, h3, .subtitulo, .tarjetas, table, body > div {
+    animation: aparecer 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tarjetas .tarjeta:nth-child(1) { animation: aparecer 0.5s 0.1s both; }
+.tarjetas .tarjeta:nth-child(2) { animation: aparecer 0.5s 0.18s both; }
+.tarjetas .tarjeta:nth-child(3) { animation: aparecer 0.5s 0.26s both; }
+
+/* ==========================================
+   Tipografía común
    ========================================== */
 h1 {
-    font-size: 1.75rem;
+    font-size: clamp(1.6rem, 3vw, 2rem);
     color: var(--text-main);
-    margin-top: 0;
-    margin-bottom: 24px;
+    margin: 8px 0 12px;
     font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-shadow: 0 0 14px var(--primary-shadow);
+}
+
+h1::after {
+    content: "_";
+    color: var(--primary);
+    animation: cursor-parpadeo 1s steps(1, end) infinite;
 }
 
 h3 {
@@ -45,18 +217,190 @@ h3 {
 }
 
 /* ==========================================
-   Vista 1: Tablas de Listado (cursos, usuarios, matrículas)
+   Barra de navegación
+   ========================================== */
+header.navbar {
+    position: sticky;
+    top: 12px;
+    z-index: 10;
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    margin: 12px 0 32px;
+    background-color: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow);
+}
+
+header.navbar .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-main);
+}
+
+.logo-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, var(--primary), var(--pixel-2));
+    color: var(--on-primary);
+    font-size: 0.9rem;
+    box-shadow: 0 0 12px var(--primary-shadow);
+}
+
+header.navbar nav {
+    display: flex;
+    gap: 6px;
+}
+
+header.navbar nav a {
+    color: var(--text-muted);
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    font-size: 0.92rem;
+}
+
+header.navbar nav a:hover,
+header.navbar nav a:focus-visible {
+    background-color: var(--primary-soft);
+    color: var(--primary);
+}
+
+header.navbar nav a.activo {
+    background-color: var(--primary);
+    color: var(--on-primary);
+    box-shadow: 0 4px 12px var(--primary-shadow);
+}
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s, transform 0.25s;
+}
+
+.theme-toggle:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+    transform: rotate(15deg);
+}
+
+.theme-toggle svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.theme-toggle .icono-sol,
+:root[data-theme="dark"] .theme-toggle .icono-luna {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icono-sol {
+    display: block;
+    animation: aparecer 0.35s ease both;
+}
+
+/* ==========================================
+   Enlaces y botones
+   ========================================== */
+a {
+    display: inline-block;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+table button,
+table a,
+a.btn-primary,
+body > div a.btn-cancel,
+body > div > a,
+body > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary);
+    color: var(--on-primary);
+    padding: 9px 16px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 0.86rem;
+    font-weight: 600;
+    font-family: inherit;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    box-shadow: 0 0 12px var(--primary-shadow);
+}
+
+table button:hover,
+table a:hover,
+a.btn-primary:hover,
+body > div a.btn-cancel:hover,
+body > div > a:hover,
+body > a:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px var(--primary-shadow);
+}
+
+a.btn-primary,
+body > div > a,
+body > a {
+    margin-bottom: 20px;
+}
+
+/* ==========================================
+   Tablas de listado
    ========================================== */
 table {
     width: 100%;
     max-width: 900px;
-    background-color: var(--card-bg);
+    background-color: var(--surface);
     border-collapse: collapse;
-    border-radius: 12px;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
     overflow: hidden;
     margin-bottom: 20px;
+    font-variant-numeric: tabular-nums;
 }
 
 th, td {
@@ -65,16 +409,16 @@ th, td {
 }
 
 th {
-    background-color: #f1f5f9;
-    font-size: 0.85rem;
+    background-color: var(--surface-alt);
+    font-size: 0.78rem;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.08em;
     color: var(--text-muted);
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border);
 }
 
 tbody tr {
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border);
     transition: background-color 0.15s ease;
 }
 
@@ -83,7 +427,8 @@ tbody tr:last-child {
 }
 
 tbody tr:hover {
-    background-color: #f8fafc;
+    background-color: var(--surface-hover);
+    box-shadow: inset 3px 0 0 var(--primary);
 }
 
 td {
@@ -91,379 +436,290 @@ td {
 }
 
 /* ==========================================
-   Vista 2 & 3: Tarjetas de Detalle / Error / New
+   Tarjetas de detalle / alta / edición
    ========================================== */
 body > div {
-    background-color: var(--card-bg);
-    border-radius: 12px;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    background-color: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
     width: 100%;
-    max-width: 500px;
+    max-width: 520px;
     padding: 32px;
-    box-sizing: border-box;
-    border: 1px solid var(--border-color);
-    margin-top: 20px;
+    border: 1px solid var(--border);
+    margin-top: 8px;
 }
 
-/* Cabecera interna de la tarjeta */
 body > div > div:first-child {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border);
     padding-bottom: 16px;
-    margin-bottom: 20px;
+    margin-bottom: 24px;
 }
 
 body > div > div:first-child h1 {
-    font-size: 1.25rem;
+    font-size: 1.3rem;
     margin: 0;
 }
 
 body > div > div:first-child span {
-    background-color: #e0e7ff;
-    color: var(--primary);
-    padding: 4px 10px;
+    background-color: var(--badge-bg);
+    color: var(--badge-text);
+    padding: 5px 12px;
     border-radius: 9999px;
-    font-size: 0.45rem;
+    font-size: 0.7rem;
     font-weight: 600;
 }
 
-/* Campos de información dentro del detalle */
 body > div > div:not(:first-child) {
     margin-bottom: 16px;
 }
 
 body > div > div > div:first-child {
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.07em;
     color: var(--text-muted);
-    margin-bottom: 4px;
+    margin-bottom: 6px;
     font-weight: 600;
 }
 
 body > div > div > div:last-child {
-    font-size: 1rem;
-    background-color: #f8fafc;
-    padding: 10px 14px;
-    border-radius: 8px;
-    border: 1px solid var(--border-color);
+    font-size: 0.98rem;
+    background-color: var(--surface-alt);
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
     line-height: 1.5;
     white-space: pre-wrap;
 }
 
 /* ==========================================
-   Botones y Enlaces de Acción
+   Formularios
    ========================================== */
-a {
-    display: inline-block;
-    text-decoration: none;
-    transition: background-color 0.2s, transform 0.1s;
+body > div form > div {
+    margin-bottom: 16px;
 }
 
-/* Botón SHOW en la tabla */
-table button,
-table a {
-    background-color: var(--primary);
-    color: white;
-    padding: 6px 14px;
-    border-radius: 6px;
-    font-size: 0.85rem;
-    font-weight: 500;
+body > div form label {
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    font-weight: 600;
 }
 
-table button:hover,
-table a:hover {
-    background-color: var(--primary-hover);
-}
-
-/* Botón Principal Global (.btn-primary) */
-a.btn-primary {
-    display: inline-block;
-    background-color: var(--primary);
-    color: white;
-    padding: 10px 18px;
-    border-radius: 8px;
-    font-weight: 500;
-    font-size: 0.9rem;
-    text-decoration: none;
-    margin-bottom: 20px;
-    transition: background-color 0.2s, transform 0.1s;
-}
-
-a.btn-primary:hover {
-    background-color: var(--primary-hover);
-}
-
-/* Enlaces o botones de "Volver" / "Cancelar" (Ancho automático, no 100%) */
-body > div a.btn-cancel,
-body > div > a, 
-body > a {
-    background-color: var(--primary);
-    color: white;
-    padding: 10px 20px;
-    border-radius: 8px;
-    font-weight: 500;
-    font-size: 0.9rem;
-    text-align: center;
-    width: auto;
-    display: inline-block;
-    box-sizing: border-box;
-    margin-top: 15px;
-}
-
-body > div a.btn-cancel:hover,
-body > div > a:hover, 
-body > a:hover {
-    background-color: var(--primary-hover);
-}
-
-/* Específico para el botón Cancelar */
-body > div a.btn-cancel {
-    background-color: #64748b;
-}
-
-body > div a.btn-cancel:hover {
-    background-color: #475569;
-}
-
-/* Ajuste específico para la vista de Error si no está dentro de una tarjeta padre */
-body:has(h3) {
-    text-align: center;
-}
-
-/* ==========================================
-   Estilos para Formularios (new.ejs)
-   ========================================== */
 body > div form input,
-body > div div textarea,
-body > div form textarea {
+body > div form textarea,
+body > div form select,
+body > div div textarea {
     width: 100%;
-    background: #ffffff;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    padding: 10px 12px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 13px;
     font-size: 0.95rem;
-    color: inherit;
+    font-family: inherit;
+    color: var(--text-main);
     outline: none;
     box-sizing: border-box;
-    font-family: inherit;
-    transition: border-color 0.2s, box-shadow 0.2s;
     resize: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.35s;
 }
 
 body > div form input:focus,
-body > div form textarea:focus {
+body > div form textarea:focus,
+body > div form select:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
-}
-
-body > div form textarea {
-    resize: none;
+    box-shadow: 0 0 0 3px var(--primary-ring);
 }
 
 body > div form button {
     width: 100%;
     background-color: var(--primary);
-    color: white;
-    padding: 10px 16px;
-    border-radius: 8px;
-    font-weight: 500;
-    font-size: 0.9rem;
+    color: var(--on-primary);
+    padding: 11px 16px;
     border: none;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.92rem;
     cursor: pointer;
-    margin-top: 15px;
-    transition: background-color 0.2s, transform 0.1s;
-    box-sizing: border-box;
-    font-family: inherit;
+    margin-top: 8px;
+    transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 12px var(--primary-shadow);
 }
 
 body > div form button:hover {
     background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px var(--primary-shadow);
 }
 
-/* ==========================================
-   Contenedor de Botones Gemelos (Guardar / Cancelar)
-   ========================================== */
 .button-group {
     display: flex;
     gap: 12px;
-    margin-top: 15px;
+    margin-top: 16px;
 }
 
-/* Hacemos que tanto el botón como el enlace ocupen exactamente el mismo espacio (50% cada uno) */
 .button-group button,
 .button-group a.btn-cancel {
     flex: 1;
     width: auto !important;
     margin-top: 0 !important;
-    padding: 10px 16px;
-    border-radius: 8px;
-    font-weight: 500;
-    font-size: 0.9rem;
+    padding: 11px 16px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.92rem;
     text-align: center;
     box-sizing: border-box;
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    text-decoration: none;
-    font-family: inherit;
     cursor: pointer;
 }
 
-/* Forzamos que el botón de cancelar tenga el color gris y el de guardar el primario */
-.button-group a.btn-cancel {
-    background-color: #64748b;
-    color: white;
-    border: none;
+.button-group a.btn-cancel,
+body > div a.btn-cancel {
+    background-color: var(--neutral);
+    color: var(--on-neutral);
+    box-shadow: none;
 }
 
-.button-group a.btn-cancel:hover {
-    background-color: #475569;
+.button-group a.btn-cancel:hover,
+body > div a.btn-cancel:hover {
+    background-color: var(--neutral-hover);
 }
 
-/* ==========================================
-   Personalización de la Vista de Error
-   ========================================== */
-
-/* 1. Título de ERROR en rojo */
-body:has(h3) h1 {
-    color: var(--error-color);
-}
-
-/* 2. Mensaje (h3) en cursiva y con un tono sutil */
-body:has(h3) h3 {
-    font-style: italic;
-    color: var(--text-main);
-}
-
-/* 3. Botón de "Volver al Inicio" en rojo */
-body:has(h3) > a {
-    background-color: var(--error-color);
-    width: auto;
-    padding: 10px 20px;
-}
-
-body:has(h3) > a:hover {
-    background-color: #dc2626; /* Un rojo un poco más oscuro para el hover */
+.mensaje-alerta {
+    width: 100%;
+    max-width: 900px;
+    margin-bottom: 16px;
 }
 
 /* ==========================================
-   Alineación de Acciones en la Tabla (SHOW / EDIT / DELETE)
+   Acciones de la tabla (SHOW / EDIT / DELETE)
    ========================================== */
 td .actions-cell {
     display: flex;
     align-items: center;
-    gap: 8px; /* Espacio uniforme entre los botones */
+    gap: 8px;
 }
 
-/* Hacemos que el formulario del delete no rompa el layout */
 td .actions-cell form {
     margin: 0;
     display: inline;
 }
 
-/* Unificamos estilos para los enlaces y botones de acción en la tabla */
 table td a,
 table td button {
-    background-color: var(--primary);
-    color: white;
-    padding: 6px 14px;
-    border-radius: 6px;
-    font-size: 0.85rem;
-    font-weight: 500;
-    border: none;
-    cursor: pointer;
-    font-family: inherit;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: background-color 0.2s;
+    padding: 6px 13px;
+    font-size: 0.8rem;
+    box-shadow: none;
 }
 
 table td a:hover,
 table td button:hover {
-    background-color: var(--primary-hover);
+    box-shadow: 0 6px 14px var(--primary-shadow);
 }
 
-/* Opcional: Si quieres que el botón DELETE tenga un tono ligeramente rojizo para distinguirlo */
 td .actions-cell form button {
-    background-color: #e11d48; /* Rojo elegante */
+    background-color: var(--danger);
+    color: var(--on-danger);
 }
 
 td .actions-cell form button:hover {
-    background-color: #be123c; /* Rojo más oscuro en hover */
+    background-color: var(--danger-hover);
+    box-shadow: 0 6px 14px rgba(225, 29, 72, 0.28);
 }
 
-/* ==========================================
-   Botón EDIT específico en Amarillo/Ámbar
-   ========================================== */
 table td a[href*="/edit"] {
-    background-color: #d97706; /* Tono ámbar/amarillo elegante */
-    color: white;
+    background-color: var(--warning);
+    color: var(--on-warning);
 }
 
 table td a[href*="/edit"]:hover {
-    background-color: #b45309; /* Tonalidad más oscura al pasar el ratón */
+    background-color: var(--warning-hover);
+    box-shadow: 0 6px 14px rgba(217, 119, 6, 0.28);
+}
+
+table td a.enlace-texto {
+    background-color: transparent;
+    color: var(--primary);
+    padding: 0;
+    font-weight: 600;
+    display: inline;
+    box-shadow: none;
+}
+
+table td a.enlace-texto:hover,
+table td a.enlace-texto:focus-visible {
+    background-color: transparent;
+    text-decoration: underline;
+    transform: none;
+    box-shadow: none;
 }
 
 /* ==========================================
-   Barra de navegación (partials/header.ejs)
+   Etiquetas y textos secundarios
    ========================================== */
-body {
-    padding-top: 0;
+.badge {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background-color: var(--badge-bg);
+    color: var(--badge-text);
+    white-space: nowrap;
 }
 
-header.navbar {
-    width: 100%;
-    max-width: 900px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 18px 0;
-    margin-bottom: 24px;
-    border-bottom: 1px solid var(--border-color);
-}
+.badge.pendiente { background-color: var(--pendiente-bg); color: var(--pendiente-text); }
+.badge.confirmada { background-color: var(--confirmada-bg); color: var(--confirmada-text); }
+.badge.cancelada { background-color: var(--cancelada-bg); color: var(--cancelada-text); }
 
-header.navbar .logo {
-    font-weight: 700;
-    font-size: 1.2rem;
-    color: var(--primary);
-}
-
-header.navbar nav {
-    display: flex;
-    gap: 8px;
-}
-
-header.navbar nav a {
+td small {
+    display: block;
     color: var(--text-muted);
-    padding: 8px 14px;
-    border-radius: 8px;
-    font-weight: 500;
+    font-size: 0.8rem;
 }
 
-header.navbar nav a:hover,
-header.navbar nav a:focus-visible {
-    background-color: #e0e7ff;
-    color: var(--primary);
+.vacio {
+    color: var(--text-muted);
+    font-style: italic;
 }
 
-/* Enlace de la sección en la que estamos */
-header.navbar nav a.activo {
-    background-color: var(--primary);
-    color: white;
+.alert {
+    border-radius: var(--radius-sm);
+    border-width: 1px;
+    font-family: inherit;
+}
+
+.alert-success {
+    --bs-alert-color: var(--confirmada-text);
+    --bs-alert-bg: var(--confirmada-bg);
+    --bs-alert-border-color: var(--border);
+}
+
+.alert-danger {
+    --bs-alert-color: var(--alert-text);
+    --bs-alert-bg: var(--alert-bg);
+    --bs-alert-border-color: var(--alert-border);
 }
 
 /* ==========================================
-   Página de inicio (index.ejs)
+   Página de inicio
    ========================================== */
 .subtitulo {
     color: var(--text-muted);
-    margin-top: -12px;
-    margin-bottom: 24px;
+    margin: -6px 0 28px;
+    text-align: center;
+}
+
+body:has(.subtitulo) {
+    text-align: center;
 }
 
 .tarjetas {
@@ -472,122 +728,145 @@ header.navbar nav a.activo {
     gap: 16px;
     width: 100%;
     max-width: 900px;
+    text-align: left;
 }
 
 .tarjetas .tarjeta {
-    background-color: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 24px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 26px;
     color: var(--text-main);
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    gap: 8px;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .tarjetas .tarjeta:hover,
 .tarjetas .tarjeta:focus-visible {
     border-color: var(--primary);
-    transform: translateY(-2px);
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
 }
 
 .tarjetas .tarjeta strong {
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     color: var(--primary);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
 }
 
 .tarjetas .tarjeta span {
     color: var(--text-muted);
     font-size: 0.9rem;
+    line-height: 1.5;
 }
 
 /* ==========================================
-   Formularios: etiquetas, selects y mensajes de error
+   Vista de error
    ========================================== */
-body > div form > div {
-    margin-bottom: 16px;
+body:has(h3) {
+    text-align: center;
 }
 
-body > div form label {
-    display: block;
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--text-muted);
-    margin-bottom: 4px;
-    font-weight: 600;
+body:has(h3) h1 {
+    color: var(--error-color);
 }
 
-body > div form select {
-    width: 100%;
-    background: #ffffff;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    padding: 10px 12px;
-    font-size: 0.95rem;
-    font-family: inherit;
-    color: inherit;
-    box-sizing: border-box;
-}
-
-body > div form select:focus {
-    border-color: var(--primary);
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
-}
-
-/* Mensaje de error dentro de un formulario (DNI repetido, fechas incorrectas...) */
-.alerta-error {
-    background-color: #fef2f2;
-    color: #b91c1c;
-    border: 1px solid #fecaca;
-    border-radius: 8px;
-    padding: 10px 14px;
-    margin-bottom: 16px;
-    font-size: 0.9rem;
-}
-
-/* Etiquetas de estado (perfil de usuario, estado de matrícula) */
-.badge {
-    display: inline-block;
-    padding: 3px 10px;
-    border-radius: 9999px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    background-color: #e0e7ff;
-    color: var(--primary);
-    white-space: nowrap;
-}
-
-.badge.pendiente { background-color: #fef3c7; color: #92400e; }
-.badge.confirmada { background-color: #dcfce7; color: #166534; }
-.badge.cancelada { background-color: #fee2e2; color: #991b1b; }
-
-/* Texto secundario dentro de una celda (DNI, categoría...) */
-td small {
-    display: block;
-    color: var(--text-muted);
-    font-size: 0.8rem;
-}
-
-/* Mensaje cuando una tabla no tiene registros */
-.vacio {
-    color: var(--text-muted);
+body:has(h3) h3:not(.alert) {
     font-style: italic;
+    color: var(--text-main);
+}
+
+body:has(h3) > a {
+    background-color: var(--error-color);
+    width: auto;
+    padding: 10px 20px;
+}
+
+body:has(h3) > a:hover {
+    background-color: var(--error-hover);
 }
 
 /* ==========================================
-   Pie de página
+   Pie de página + pixel art de los autores
    ========================================== */
-footer {
+.site-footer {
+    width: 100%;
+    max-width: 900px;
     margin-top: auto;
-    padding-top: 40px;
+    padding: 48px 0 8px;
+    text-align: center;
     color: var(--text-muted);
-    font-size: 0.85rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
 }
 
-/* Tablas anchas en pantallas pequeñas */
+.site-footer p {
+    margin: 12px 0 0;
+}
+
+.pixel-banner {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 22px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--banner-bg);
+    box-shadow: var(--shadow), inset 0 0 24px var(--primary-shadow);
+    overflow: hidden;
+    transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+/* Efecto retro de líneas de escaneo */
+.pixel-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(to bottom, transparent 0 3px, var(--scanline) 3px 4px);
+}
+
+.pixel-art {
+    width: 100%;
+    max-width: 684px;
+    height: auto;
+    filter: drop-shadow(0 4px 6px var(--primary-shadow));
+}
+
+.pixel-name--1,
+.pixel-name--2,
+.pixel-name--3 {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pixel-bob 1.6s steps(2, end) infinite;
+}
+
+.pixel-name--2 { animation-delay: 0.18s; }
+.pixel-name--3 { animation-delay: 0.36s; }
+
+.pixel-name--1 { fill: var(--pixel-1); }
+.pixel-name--2 { fill: var(--pixel-2); }
+.pixel-name--3 { fill: var(--pixel-3); }
+.pixel-plus { fill: var(--pixel-plus); animation: pixel-blink 1.2s steps(1, end) infinite; }
+
+@keyframes pixel-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+@keyframes pixel-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* ==========================================
+   Responsive y accesibilidad
+   ========================================== */
 @media (max-width: 700px) {
     table {
         display: block;
@@ -595,24 +874,28 @@ footer {
     }
 
     header.navbar {
-        flex-direction: column;
-        gap: 10px;
+        position: static;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 8px;
+    }
+
+    header.navbar nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .pixel-banner {
+        padding: 14px 10px;
     }
 }
 
-/* ==========================================
-   Matrículas: enlaces de texto dentro de la tabla (alumno / curso)
-   ========================================== */
-table td a.enlace-texto {
-    background-color: transparent;
-    color: var(--primary);
-    padding: 0;
-    font-weight: 600;
-    display: inline;
-}
-
-table td a.enlace-texto:hover,
-table td a.enlace-texto:focus-visible {
-    background-color: transparent;
-    text-decoration: underline;
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }

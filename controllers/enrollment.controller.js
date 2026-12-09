@@ -33,7 +33,7 @@ exports.showNewEnrollment = async (req, res) => {
 exports.createEnrollment = async (req, res) => {
     try {
         await EnrollmentService.create(req.body)
-        res.redirect("/matriculas")
+        res.redirect(`/matriculas?mensaje=${encodeURIComponent("Matrícula creada correctamente")}`)
     } catch (err) {
         //Si el usuario ya está matriculado en otro curso, volvemos al formulario con el error
         res.locals.tituloEJS = "Nueva matrícula"
@@ -60,7 +60,7 @@ exports.editEnrollment = async (req, res) => {
     try {
         const enrollmentUpdated = await EnrollmentService.update(id, req.body)
         if (enrollmentUpdated) {
-            res.redirect("/matriculas")
+            res.redirect(`/matriculas?mensaje=${encodeURIComponent("Matrícula actualizada correctamente")}`)
         } else {
             res.locals.tituloEJS = "Error"
             res.status(404).render("error.ejs", { msg: "Matrícula no actualizada" })
@@ -76,7 +76,7 @@ exports.deleteEnrollment = async (req, res) => {
     const { id } = req.params
     const enrollmentDeleted = await EnrollmentService.remove(id)
     if (enrollmentDeleted) {
-        res.redirect("/matriculas")
+        res.redirect(`/matriculas?mensaje=${encodeURIComponent("Matrícula eliminada correctamente")}`)
     } else {
         res.locals.tituloEJS = "Error"
         res.status(404).render("error.ejs", { msg: "Matrícula no eliminada" })

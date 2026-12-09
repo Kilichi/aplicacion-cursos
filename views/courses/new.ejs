@@ -6,7 +6,10 @@
         </div>
         <!-- Si el controlador devuelve un error de validación lo mostramos aquí -->
         <% if (error) { %>
-            <p class="alerta-error" role="alert"><%= error %></p>
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <%= error %>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
         <% } %>
         <form action="/cursos" method="POST">
             <div>
