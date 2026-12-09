@@ -6,7 +6,10 @@
         </div>
         <!-- Error de la restricción 1:N (el usuario ya tiene una matrícula activa) -->
         <% if (error) { %>
-            <p class="alerta-error" role="alert"><%= error %></p>
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <%= error %>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
         <% } %>
         <form action="/matriculas" method="POST">
             <div>

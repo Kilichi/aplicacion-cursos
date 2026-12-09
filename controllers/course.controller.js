@@ -35,7 +35,7 @@ exports.showNewCourse = async (req, res) => {
 exports.createCourse = async (req, res) => {
     try {
         await CourseService.create(req.body)
-        res.redirect("/cursos")
+        res.redirect(`/cursos?mensaje=${encodeURIComponent("Curso creado correctamente")}`)
     } catch (err) {
         //Si falla la validación, volvemos al formulario con los datos y el error
         res.locals.tituloEJS = "Nuevo curso"
@@ -65,7 +65,7 @@ exports.editCourse = async (req, res) => {
     try {
         const courseUpdated = await CourseService.update(id, req.body)
         if (courseUpdated) {
-            res.redirect(`/cursos/${id}`)
+            res.redirect(`/cursos/${id}?mensaje=${encodeURIComponent("Curso actualizado correctamente")}`)
         } else {
             res.locals.tituloEJS = "Error"
             res.status(404).render("error.ejs", { msg: "Curso no actualizado" })
@@ -83,7 +83,7 @@ exports.deleteCourse = async (req, res) => {
     try {
         const courseDeleted = await CourseService.remove(id)
         if (courseDeleted) {
-            res.redirect("/cursos")
+            res.redirect(`/cursos?mensaje=${encodeURIComponent("Curso eliminado correctamente")}`)
         } else {
             res.locals.tituloEJS = "Error"
             res.status(404).render("error.ejs", { msg: "Curso no eliminado" })

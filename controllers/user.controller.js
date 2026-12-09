@@ -35,7 +35,7 @@ exports.showNewUser = async (req, res) => {
 exports.createUser = async (req, res) => {
     try {
         await UserService.create(req.body)
-        res.redirect("/usuarios")
+        res.redirect(`/usuarios?mensaje=${encodeURIComponent("Usuario creado correctamente")}`)
     } catch (err) {
         //Si el DNI está repetido o falla alguna validación, volvemos al formulario
         res.locals.tituloEJS = "Nuevo usuario"
@@ -65,7 +65,7 @@ exports.editUser = async (req, res) => {
     try {
         const userUpdated = await UserService.update(id, req.body)
         if (userUpdated) {
-            res.redirect(`/usuarios/${id}`)
+            res.redirect(`/usuarios/${id}?mensaje=${encodeURIComponent("Usuario actualizado correctamente")}`)
         } else {
             res.locals.tituloEJS = "Error"
             res.status(404).render("error.ejs", { msg: "Usuario no actualizado" })
@@ -83,7 +83,7 @@ exports.deleteUser = async (req, res) => {
     try {
         const userDeleted = await UserService.remove(id)
         if (userDeleted) {
-            res.redirect("/usuarios")
+            res.redirect(`/usuarios?mensaje=${encodeURIComponent("Usuario eliminado correctamente")}`)
         } else {
             res.locals.tituloEJS = "Error"
             res.status(404).render("error.ejs", { msg: "Usuario no eliminado" })
