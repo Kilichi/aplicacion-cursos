@@ -5,7 +5,10 @@
             <span><%= usuario._id %></span>
         </div>
         <% if (error) { %>
-            <p class="alerta-error" role="alert"><%= error %></p>
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <%= error %>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
         <% } %>
         <!-- Formulario POST con ?_method=PATCH (method-override) -->
         <form action="/usuarios/<%= usuario._id %>?_method=PATCH" method="POST">

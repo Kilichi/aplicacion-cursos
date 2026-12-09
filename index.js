@@ -40,6 +40,9 @@ app.use((req, res, next) => {
     //Funciones de formato de fechas disponibles en todas las vistas
     res.locals.formatearFecha = formatos.formatearFecha
     res.locals.fechaInput = formatos.fechaInput
+    //Mensajes de confirmación (alertas de Bootstrap) después de crear/editar/eliminar
+    res.locals.mensaje = req.query.mensaje
+    res.locals.tipoMensaje = req.query.tipo === "danger" ? "danger" : "success"
     //Continuar con la ejecución del ENDPOINT al que hayamos invocado
     next()
 })
