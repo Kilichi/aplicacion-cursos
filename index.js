@@ -22,6 +22,8 @@ const courseRoutes = require("./routes/course.routes")
 const courseCsrRoutes = require("./routes/course.csr.routes")
 const userRoutes = require("./routes/user.routes")
 const enrollmentRoutes = require("./routes/enrollment.routes")
+const enrollmentCsrRoutes = require("./routes/enrollement.csr.routes")
+
 
 //Configuración del motor de vistas EJS (SSR)
 app.set("views", path.join(__dirname, "views"))
@@ -66,7 +68,7 @@ app.use("/matriculas", enrollmentRoutes)
 
 // Propias del CSR
 app.use(courseURL, courseCsrRoutes)
-
+app.use(enrollmentURL,enrollmentCsrRoutes)
 //Rutas por defecto (cualquier ruta que no exista)
 app.use((req, res) => {
     res.locals.tituloEJS = "Error"
