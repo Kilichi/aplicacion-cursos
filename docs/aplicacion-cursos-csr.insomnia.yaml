@@ -1,0 +1,357 @@
+type: collection.insomnia.rest/5.0
+name: aplicacion-cursos · API CSR (v2)
+meta:
+  id: wrk_cursos_csr
+  created: 1765411200000
+  modified: 1765411200000
+  description: Peticiones JSON de la API CSR bajo /api/v2/<entidad>
+collection:
+- name: Course
+  meta:
+    id: fld_course
+    created: 1765411200000
+    modified: 1765411200000
+    sortKey: 2
+  children:
+  - url: '{{ _.baseUrl }}/api/{{ _.apiVersion }}/course'
+    name: Listar course
+    meta:
+      id: req_course_listar
+      created: 1765411200000
+      modified: 1765411200000
+      isPrivate: false
+      sortKey: 1
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.baseUrl }}/api/{{ _.apiVersion }}/course'
+    name: Crear course
+    meta:
+      id: req_course_crear
+      created: 1765411200000
+      modified: 1765411200000
+      isPrivate: false
+      sortKey: 2
+    method: POST
+    body:
+      mimeType: application/json
+      text: "{\n  \"title\": \"Node.js desde cero\",\n  \"description\": \"Curso introductorio de Node.js y Express\",\n  \"category\": \"Desarrollo Web\",\n  \"startDate\": \"2027-01-15\",\n  \"endDate\": \"2027-03-15\",\n  \"location\": \"Valencia\"\n}"
+    headers:
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.baseUrl }}/api/{{ _.apiVersion }}/course/{% response ''body'', ''req_course_crear'', ''b64::JC5faWQ=::46b'', ''never'', 60 %}'
+    name: Obtener course
+    meta:
+      id: req_course_obtener
+      created: 1765411200000
+      modified: 1765411200000
+      isPrivate: false
+      sortKey: 3
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.baseUrl }}/api/{{ _.apiVersion }}/course/{% response ''body'', ''req_course_crear'', ''b64::JC5faWQ=::46b'', ''never'', 60 %}'
+    name: Actualizar course
+    meta:
+      id: req_course_actualizar
+      created: 1765411200000
+      modified: 1765411200000
+      isPrivate: false
+      sortKey: 4
+    method: PATCH
+    body:
+      mimeType: application/json
+      text: "{\n  \"title\": \"Node.js avanzado\",\n  \"location\": \"Online\"\n}"
+    headers:
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.baseUrl }}/api/{{ _.apiVersion }}/course/{% response ''body'', ''req_course_crear'', ''b64::JC5faWQ=::46b'', ''never'', 60 %}'
+    name: Borrar course
+    meta:
+      id: req_course_borrar
+      created: 1765411200000
+      modified: 1765411200000
+      isPrivate: false
+      sortKey: 5
+    method: DELETE
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+- name: User
+  meta:
+    id: fld_user
+    created: 1765411200000
+    modified: 1765411200000
+    sortKey: 8
+  children:
+  - url: '{{ _.baseUrl }}/api/{{ _.apiVersion }}/user'
+    name: Listar user
+    meta:
+      id: req_user_listar
+      created: 1765411200000
+      modified: 1765411200000
+      isPrivate: false
+      sortKey: 6
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.baseUrl }}/api/{{ _.apiVersion }}/user'
+    name: Crear user
+    meta:
+      id: req_user_crear
+      created: 1765411200000
+      modified: 1765411200000
+      isPrivate: false
+      sortKey: 7
+    method: POST
+    body:
+      mimeType: application/json
+      text: "{\n  \"dni\": \"{{ _.dni }}\",\n  \"firstName\": \"Ana\",\n  \"lastName\": \"García López\",\n  \"email\": \"ana.garcia@example.com\",\n  \"phone\": \"600123456\",\n  \"birthDate\": \"1998-05-20\",\n  \"profile\": \"ALUMNO\"\n}"
+    headers:
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.baseUrl }}/api/{{ _.apiVersion }}/user/buscar'
+    name: Buscar user por DNI
+    meta:
+      id: req_user_buscar
+      created: 1765411200000
+      modified: 1765411200000
+      isPrivate: false
+      sortKey: 8
+    method: GET
+    parameters:
+    - name: dni
+      value: '{{ _.dni }}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.baseUrl }}/api/{{ _.apiVersion }}/user/{% response ''body'', ''req_user_crear'', ''b64::JC5faWQ=::46b'', ''never'', 60 %}'
+    name: Obtener user
+    meta:
+      id: req_user_obtener
+      created: 1765411200000
+      modified: 1765411200000
+      isPrivate: false
+      sortKey: 9
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.baseUrl }}/api/{{ _.apiVersion }}/user/{% response ''body'', ''req_user_crear'', ''b64::JC5faWQ=::46b'', ''never'', 60 %}'
+    name: Actualizar user
+    meta:
+      id: req_user_actualizar
+      created: 1765411200000
+      modified: 1765411200000
+      isPrivate: false
+      sortKey: 10
+    method: PATCH
+    body:
+      mimeType: application/json
+      text: "{\n  \"phone\": \"611222333\",\n  \"profile\": \"PROFESOR\"\n}"
+    headers:
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.baseUrl }}/api/{{ _.apiVersion }}/user/{% response ''body'', ''req_user_crear'', ''b64::JC5faWQ=::46b'', ''never'', 60 %}'
+    name: Borrar user
+    meta:
+      id: req_user_borrar
+      created: 1765411200000
+      modified: 1765411200000
+      isPrivate: false
+      sortKey: 11
+    method: DELETE
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+- name: Enrollment
+  meta:
+    id: fld_enrollment
+    created: 1765411200000
+    modified: 1765411200000
+    sortKey: 15
+  children:
+  - url: '{{ _.baseUrl }}/api/{{ _.apiVersion }}/enrollment'
+    name: Listar enrollment
+    meta:
+      id: req_enrollment_listar
+      created: 1765411200000
+      modified: 1765411200000
+      isPrivate: false
+      sortKey: 12
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.baseUrl }}/api/{{ _.apiVersion }}/enrollment'
+    name: Crear enrollment
+    meta:
+      id: req_enrollment_crear
+      created: 1765411200000
+      modified: 1765411200000
+      isPrivate: false
+      sortKey: 13
+    method: POST
+    body:
+      mimeType: application/json
+      text: "{\n  \"courseId\": \"{% response 'body', 'req_course_crear', 'b64::JC5faWQ=::46b', 'never', 60 %}\",\n  \"userId\": \"{% response 'body', 'req_user_crear', 'b64::JC5faWQ=::46b', 'never', 60 %}\",\n  \"status\": \"pendiente\",\n  \"notes\": \"Matrícula de prueba\"\n}"
+    headers:
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.baseUrl }}/api/{{ _.apiVersion }}/enrollment/{% response ''body'', ''req_enrollment_crear'', ''b64::JC5faWQ=::46b'', ''never'', 60 %}'
+    name: Obtener enrollment
+    meta:
+      id: req_enrollment_obtener
+      created: 1765411200000
+      modified: 1765411200000
+      isPrivate: false
+      sortKey: 14
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.baseUrl }}/api/{{ _.apiVersion }}/enrollment/{% response ''body'', ''req_enrollment_crear'', ''b64::JC5faWQ=::46b'', ''never'', 60 %}'
+    name: Actualizar enrollment
+    meta:
+      id: req_enrollment_actualizar
+      created: 1765411200000
+      modified: 1765411200000
+      isPrivate: false
+      sortKey: 15
+    method: PATCH
+    body:
+      mimeType: application/json
+      text: "{\n  \"status\": \"confirmada\",\n  \"notes\": \"Pago recibido\"\n}"
+    headers:
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.baseUrl }}/api/{{ _.apiVersion }}/enrollment/{% response ''body'', ''req_enrollment_crear'', ''b64::JC5faWQ=::46b'', ''never'', 60 %}'
+    name: Borrar enrollment
+    meta:
+      id: req_enrollment_borrar
+      created: 1765411200000
+      modified: 1765411200000
+      isPrivate: false
+      sortKey: 16
+    method: DELETE
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_cursos_csr
+    created: 1765411200000
+    modified: 1765411200000
+environments:
+  name: Base Environment
+  meta:
+    id: env_cursos_base
+    created: 1765411200000
+    modified: 1765411200000
+    isPrivate: false
+  data:
+    baseUrl: http://localhost:3010
+    apiVersion: v2
+    dni: 12345678Z
