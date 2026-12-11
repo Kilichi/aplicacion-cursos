@@ -12,6 +12,11 @@ const methodOverride = require("method-override") //npm i method-override (PATCH
 const mongodbConfig = require("./utils/mongodb.config")
 const formatos = require("./utils/formatos")
 
+// Urls CSR
+const courseURL = `/api/${process.env.API_VERSION}/course`
+const enrollmentURL = `/api/${process.env.API_VERSION}/enrollment`
+const userURL = `/api/${process.env.API_VERSION}/user`
+
 //Rutas de cada módulo
 const courseRoutes = require("./routes/course.routes")
 const userRoutes = require("./routes/user.routes")
