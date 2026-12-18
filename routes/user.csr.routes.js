@@ -1,27 +1,19 @@
 const userController = require("../controllers/user.csr.controller")
+const asyncHandler = require("../utils/asyncHandler")
 const express = require("express")
 const router = express.Router()
 
-//Todas estas rutas cuelgan de /api/v2/user (ver index.js)
+// Todas estas rutas cuelgan de /api/v2/user (ver app.js)
 
-//GET - Listar todos los usuarios
-router.get("/", userController.findAllUsers)
+router.get("/", asyncHandler(userController.findAllUsers))
+router.post("/", asyncHandler(userController.createUser))
 
-//POST - Crear usuario
-router.post("/", userController.createUser)
+// Buscar por DNI debe ir antes de /:id para que "buscar" no se interprete como un ID
+router.get("/buscar", asyncHandler(userController.findUserByDni))
 
-//Buscar un usuario por DNI (/api/v2/user/buscar?dni=12345678Z)
-router.get("/buscar", userController.findUserByDni)
+// Rutas con parámetro dinámico al final
+router.get("/:id", asyncHandler(userController.findUserById))
+router.patch("/:id", asyncHandler(userController.editUser))
+router.delete("/:id", asyncHandler(userController.deleteUser))
 
-//IMPORTANTE!!! GET dinámico (con parámetros) al final siempre
-//GET - Obtener un usuario por ID
-router.get("/:id", userController.findUserById)
-
-//PATCH - Actualizar un usuario
-router.patch("/:id", userController.editUser)
-
-//DELETE - Borrar un usuario
-router.delete("/:id", userController.deleteUser)
-
-//Exportar rutas
 module.exports = router

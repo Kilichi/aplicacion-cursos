@@ -1,5 +1,6 @@
 const Enrollment = require("../models/enrollment.model")
 const { ESTADOS_ACTIVOS } = require("../models/enrollment.model")
+const ApiError = require("../utils/ApiError")
 
 //Campos que traemos con POPULATE para mostrar nombres en lugar de IDs
 const CAMPOS_CURSO = "title category startDate endDate location"
@@ -11,6 +12,8 @@ const CAMPOS_USUARIO = "dni firstName lastName email profile"
 const comprobarMatriculaActiva = async (datos, idExcluir = null) => {
     //Si la matrícula se guarda como cancelada, no ocupa plaza y no hay que comprobar nada
     if (!ESTADOS_ACTIVOS.includes(datos.status || "pendiente")) return
+    //Sin userId no podemos comprobar; el propio modelo lanzará el error de campo obligatorio
+    if (!datos.userId) return
 
     const filtro = { userId: datos.userId, status: { $in: ESTADOS_ACTIVOS } }
     if (idExcluir) filtro._id = { $ne: idExcluir }
@@ -18,7 +21,7 @@ const comprobarMatriculaActiva = async (datos, idExcluir = null) => {
     const existente = await Enrollment.findOne(filtro).populate("courseId", "title")
     if (existente) {
         const curso = existente.courseId ? existente.courseId.title : "otro curso"
-        throw new Error(`El usuario ya tiene una matrícula activa en "${curso}". Cancélala antes de matricularlo en otro curso.`)
+        throw new ApiError(409, `El usuario ya tiene una matrícula activa en "${curso}". Cancélala antes de matricularlo en otro curso.`)
     }
 }
 
@@ -39,14 +42,27 @@ exports.getById = async (id) => await Enrollment.findById(id)
 exports.create = async (datos) => {
     await comprobarMatriculaActiva(datos)
     const newEnrollment = new Enrollment(datos)
-    return await newEnrollment.save() //InsertOne (MongoDB) - INSERT (SQL)
+    const guardada = await newEnrollment.save() //InsertOne (MongoDB) - INSERT (SQL)
+    return await exports.getById(guardada._id)
 }
 
 //Editar una matrícula existente
 //UPDATE Enrollments SET ... WHERE _id = ObjectId(id)
 exports.update = async (id, datos) => {
-    await comprobarMatriculaActiva(datos, id)
-    return await Enrollment.findByIdAndUpdate(id, datos, { new: true, runValidators: true })
+    const existente = await Enrollment.findById(id)
+    if (!existente) return null
+
+    //Combinamos el estado actual con los cambios para validar correctamente
+    //la restricción de matrícula activa aunque el PATCH sólo envíe algunos campos.
+    const datosCompletos = {
+        userId: existente.userId,
+        status: existente.status,
+        ...datos
+    }
+    await comprobarMatriculaActiva(datosCompletos, id)
+
+    await Enrollment.findByIdAndUpdate(id, datos, { returnDocument: "after", runValidators: true })
+    return await exports.getById(id)
 }
 
 //Eliminar una matrícula

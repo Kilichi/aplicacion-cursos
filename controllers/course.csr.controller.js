@@ -1,68 +1,37 @@
 const CourseService = require("../services/course.service")
-const { mensajeError } = require("../utils/formatos")
+const ApiError = require("../utils/ApiError")
 
-//Sólo en el CONTROLLER, se trabaja con REQ y RES
+// Controladores CSR (Client-Side Rendering): siempre responden en JSON.
 
-//Función para obtener todos los cursos (vista courses/index.ejs)
+// GET /api/v2/course --> listado de cursos
 exports.findAllCourses = async (req, res) => {
     const cursos = await CourseService.getAll()
-    if (cursos && cursos.length > 0) {
-        res.json(cursos)
-    } else {
-        res.status(404).json("No se han encontrado cursos")
-    }
+    res.status(200).json(cursos)
 }
 
-//Función para obtener un curso por ID (vista courses/show.ejs)
+// GET /api/v2/course/:id --> detalle de un curso
 exports.findCourseById = async (req, res) => {
-    const { id } = req.params
-    const curso = await CourseService.getById(id)
-    if (curso) {
-        res.status(200).json(curso)
-    } else {
-        //Si no existe el curso, lanzar error personalizado
-        res.status(404).json("Curso no encontrado")
-    }
+    const curso = await CourseService.getById(req.params.id)
+    if (!curso) throw new ApiError(404, "Curso no encontrado")
+    res.status(200).json(curso)
 }
 
-//POST - Crear un curso con los datos del formulario (req.body)
+// POST /api/v2/course --> crear curso
 exports.createCourse = async (req, res) => {
-    try {
-        const course = await CourseService.create(req.body)
-        res.status(200).json(course)
-    } catch (err) {
-        //Si falla la validación, volvemos al formulario con los datos y el error
-        res.status(400).json(mensajeError(err))
-    }
+    const curso = await CourseService.create(req.body)
+    res.status(201).location(`${req.baseUrl}/${curso._id}`).json(curso)
 }
 
-//PATCH - Actualizar un curso
+// PATCH /api/v2/course/:id --> actualizar parcialmente un curso
 exports.editCourse = async (req, res) => {
-    const { id } = req.params
-    try {
-        const courseUpdated = await CourseService.update(id, req.body)
-        if (courseUpdated) {
-            res.status(200).json(courseUpdated)
-        } else {
-            res.status(404).json("Curso no actualizado")
-        }
-    } catch (err) {
-        //Volvemos a mostrar el formulario con lo que había escrito el usuario
-        res.status(400).json(mensajeError(err))
-    }
+    const curso = await CourseService.update(req.params.id, req.body)
+    if (!curso) throw new ApiError(404, "Curso no encontrado")
+    res.status(200).json(curso)
 }
 
-//DELETE - Borrar un curso
+// DELETE /api/v2/course/:id --> eliminar un curso
 exports.deleteCourse = async (req, res) => {
-    const { id } = req.params
-    try {
-        const courseDeleted = await CourseService.remove(id)
-        if (courseDeleted) {
-            res.status(200).json("Curso eliminado correctamente")
-        } else {
-            res.status(404).json("Curso no eliminado")
-        }
-    } catch (err) {
-        res.status(400).json(mensajeError(err))
-    }
+    const curso = await CourseService.remove(req.params.id)
+    if (!curso) throw new ApiError(404, "Curso no encontrado")
+    res.status(200).json({ message: "Curso eliminado correctamente" })
 }

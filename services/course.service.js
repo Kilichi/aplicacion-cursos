@@ -1,12 +1,13 @@
 const Course = require("../models/course.model")
 const Enrollment = require("../models/enrollment.model")
+const ApiError = require("../utils/ApiError")
 
 //Comprueba que la fecha de fin sea posterior a la de inicio.
 //En el modelo ya hay un validador, pero en findByIdAndUpdate "this" no es el documento,
-//así que lo comprobamos también aquí antes de crear o actualizar
+//así que lo comprobamos también aquí antes de crear o actualizar.
 const validarFechas = (datos) => {
     if (datos.startDate && datos.endDate && new Date(datos.endDate) <= new Date(datos.startDate)) {
-        throw new Error("La fecha de fin debe ser posterior a la fecha de inicio")
+        throw new ApiError(400, "La fecha de fin debe ser posterior a la fecha de inicio")
     }
 }
 
@@ -28,10 +29,19 @@ exports.create = async (datos) => {
 //Editar un curso existente
 //UPDATE Courses SET ... WHERE _id = ObjectId(id)
 exports.update = async (id, datos) => {
-    validarFechas(datos)
+    const existente = await Course.findById(id)
+    if (!existente) return null
+
+    //Al actualizar parcialmente (PATCH) combinamos las fechas actuales con las nuevas
+    //para validar siempre que endDate sea posterior a startDate.
+    validarFechas({
+        startDate: datos.startDate !== undefined ? datos.startDate : existente.startDate,
+        endDate: datos.endDate !== undefined ? datos.endDate : existente.endDate
+    })
+
     //new:true --> devuelve el documento ya actualizado
     //runValidators:true --> aplica las validaciones del esquema también al actualizar
-    return await Course.findByIdAndUpdate(id, datos, { new: true, runValidators: true })
+    return await Course.findByIdAndUpdate(id, datos, { returnDocument: "after", runValidators: true })
 }
 
 //Eliminar un curso
@@ -40,7 +50,7 @@ exports.remove = async (id) => {
     //Integridad referencial: no se puede borrar un curso que tiene matrículas
     const matriculas = await Enrollment.countDocuments({ courseId: id })
     if (matriculas > 0) {
-        throw new Error(`No se puede eliminar el curso: tiene ${matriculas} matrícula(s). Elimínalas primero.`)
+        throw new ApiError(409, `No se puede eliminar el curso: tiene ${matriculas} matrícula(s). Elimínalas primero.`)
     }
     return await Course.findByIdAndDelete(id)
 }

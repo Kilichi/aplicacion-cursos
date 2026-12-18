@@ -1,47 +1,37 @@
 const EnrollmentService = require("../services/enrollment.service")
-const { mensajeError } = require("../utils/formatos")
+const ApiError = require("../utils/ApiError")
 
-exports.findAllEnrollements = async(req,res) => {
-    const matriculas = await EnrollmentService.getAll()    
-    if(matriculas && matriculas.length > 0){
-        res.status(200).json(matriculas)
-    }else{
-        //404 - NOT FOUND
-        res.status(404).json("Sin Matriculas correspondientes")
-    }
+// Controladores CSR (Client-Side Rendering): siempre responden en JSON.
+
+// GET /api/v2/enrollment --> listado de matrículas (con populate)
+exports.findAllEnrollments = async (req, res) => {
+    const matriculas = await EnrollmentService.getAll()
+    res.status(200).json(matriculas)
 }
 
-
-exports.createEnrollment = async(req,res) => {    
-   try {
-        const enrollment = await EnrollmentService.create(req.body)
-        if(enrollment){
-            res.status(200).json(enrollment)
-        }
-    } catch (err) {
-        res.status(400).json(mensajeError(err))
-    }
+// GET /api/v2/enrollment/:id --> detalle de una matrícula (con populate)
+exports.findEnrollmentById = async (req, res) => {
+    const matricula = await EnrollmentService.getById(req.params.id)
+    if (!matricula) throw new ApiError(404, "Matrícula no encontrada")
+    res.status(200).json(matricula)
 }
 
-
-exports.editEnrollment = async(req,res) => {
-    const {id} = req.params
-    const enrollementUpdated = await EnrollmentService.update(id,req.body)
-    if(enrollementUpdated){
-        res.status(200).json(enrollementUpdated)
-    }else{
-        //Si no he actualizado, lanzar error personalizado
-        res.status(500).json("Matricula no actualizada")
-    }    
+// POST /api/v2/enrollment --> crear matrícula
+exports.createEnrollment = async (req, res) => {
+    const matricula = await EnrollmentService.create(req.body)
+    res.status(201).location(`${req.baseUrl}/${matricula._id}`).json(matricula)
 }
 
-exports.deleteEnrollment  = async(req,res) => {
-    const {id} = req.params
-    const enrollmentDeleted = await EnrollmentService.remove(id)
-    if(enrollmentDeleted){
-        res.status(200).json(enrollmentDeleted)
-    }else{
-        //Si no he actualizado, lanzar error personalizado
-        res.status(500).json("Error al eliminar la Matricula")
-    } 
+// PATCH /api/v2/enrollment/:id --> actualizar parcialmente una matrícula
+exports.editEnrollment = async (req, res) => {
+    const matricula = await EnrollmentService.update(req.params.id, req.body)
+    if (!matricula) throw new ApiError(404, "Matrícula no encontrada")
+    res.status(200).json(matricula)
+}
+
+// DELETE /api/v2/enrollment/:id --> eliminar una matrícula
+exports.deleteEnrollment = async (req, res) => {
+    const matricula = await EnrollmentService.remove(req.params.id)
+    if (!matricula) throw new ApiError(404, "Matrícula no encontrada")
+    res.status(200).json({ message: "Matrícula eliminada correctamente" })
 }

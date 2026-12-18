@@ -1,5 +1,6 @@
 const User = require("../models/user.model")
 const Enrollment = require("../models/enrollment.model")
+const ApiError = require("../utils/ApiError")
 
 //Devolver todos los usuarios ordenados por apellidos
 //SELECT * FROM Users ORDER BY lastName, firstName
@@ -11,7 +12,7 @@ exports.getById = async (id) => await User.findById(id)
 
 //Devolver un usuario por DNI (findOne devuelve el primer objeto, no un array)
 //SELECT * FROM Users WHERE dni = dni
-exports.getByDni = async (dni) => await User.findOne({ dni: dni.toUpperCase() })
+exports.getByDni = async (dni) => await User.findOne({ dni: String(dni).toUpperCase() })
 
 //Crear un nuevo usuario
 exports.create = async (datos) => {
@@ -22,9 +23,11 @@ exports.create = async (datos) => {
 //Editar un usuario existente
 //UPDATE Users SET ... WHERE _id = ObjectId(id)
 exports.update = async (id, datos) => {
+    const existente = await User.findById(id)
+    if (!existente) return null
     //new:true --> devuelve el documento actualizado
     //runValidators:true --> vuelve a validar DNI, email, perfil... al actualizar
-    return await User.findByIdAndUpdate(id, datos, { new: true, runValidators: true })
+    return await User.findByIdAndUpdate(id, datos, { returnDocument: "after", runValidators: true })
 }
 
 //Eliminar un usuario
@@ -33,7 +36,7 @@ exports.remove = async (id) => {
     //Integridad referencial: no se puede borrar un usuario que tiene matrículas
     const matriculas = await Enrollment.countDocuments({ userId: id })
     if (matriculas > 0) {
-        throw new Error(`No se puede eliminar el usuario: tiene ${matriculas} matrícula(s). Elimínalas primero.`)
+        throw new ApiError(409, `No se puede eliminar el usuario: tiene ${matriculas} matrícula(s). Elimínalas primero.`)
     }
     return await User.findByIdAndDelete(id)
 }

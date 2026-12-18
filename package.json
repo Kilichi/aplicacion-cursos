@@ -1,12 +1,13 @@
 {
   "name": "aplicacion-cursos",
   "version": "1.0.0",
-  "description": "Gestor de cursos (academia) - MVC con Node, Express, EJS y MongoDB",
+  "description": "Gestor de cursos (academia) - MVC con Node, Express, EJS, MongoDB y API REST documentada con Swagger/OpenAPI",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
     "dev": "node --watch index.js",
-    "seed": "node seeds/index.js"
+    "seed": "node seeds/index.js",
+    "test": "node --test --test-concurrency=1 tests/*.test.js"
   },
   "keywords": [],
   "author": "",
@@ -18,9 +19,14 @@
     "dotenv": "^18.0.9",
     "ejs": "^7.0.2",
     "express": "^5.3.0",
+    "js-yaml": "^5.6.0",
     "method-override": "^3.0.0",
     "mongoose": "^9.12.1",
     "path": "^0.12.7",
+    "swagger-ui-express": "^5.0.1",
     "uuid": "^14.0.3"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
   }
 }

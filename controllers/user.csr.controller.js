@@ -1,82 +1,46 @@
 const UserService = require("../services/user.service")
-const { mensajeError } = require("../utils/formatos")
+const ApiError = require("../utils/ApiError")
 
-//Sólo en el CONTROLLER, se trabaja con REQ y RES
+// Controladores CSR (Client-Side Rendering): siempre responden en JSON.
 
-//Función para obtener todos los usuarios (JSON)
+// GET /api/v2/user --> listado de usuarios
 exports.findAllUsers = async (req, res) => {
     const usuarios = await UserService.getAll()
-    if (usuarios && usuarios.length > 0) {
-        res.status(200).json(usuarios)
-    } else {
-        res.status(404).json("No se han encontrado usuarios")
-    }
+    res.status(200).json(usuarios)
 }
 
-//Función para obtener un usuario por ID (JSON)
+// GET /api/v2/user/:id --> detalle de un usuario
 exports.findUserById = async (req, res) => {
-    const { id } = req.params
-    const usuario = await UserService.getById(id)
-    if (usuario) {
-        res.status(200).json(usuario)
-    } else {
-        //Si no existe el usuario, lanzar error personalizado
-        res.status(404).json("Usuario no encontrado")
-    }
+    const usuario = await UserService.getById(req.params.id)
+    if (!usuario) throw new ApiError(404, "Usuario no encontrado")
+    res.status(200).json(usuario)
 }
 
-//GET - Buscar un usuario por DNI (/api/v2/user/buscar?dni=12345678Z)
+// GET /api/v2/user/buscar?dni=12345678Z --> buscar usuario por DNI
 exports.findUserByDni = async (req, res) => {
     const { dni } = req.query
-    if (!dni) {
-        return res.status(400).json("Falta el parámetro dni")
-    }
+    if (!dni) throw new ApiError(400, "Falta el parámetro dni")
     const usuario = await UserService.getByDni(dni)
-    if (usuario) {
-        res.status(200).json(usuario)
-    } else {
-        res.status(404).json("Usuario no encontrado")
-    }
+    if (!usuario) throw new ApiError(404, "Usuario no encontrado")
+    res.status(200).json(usuario)
 }
 
-//POST - Crear un usuario con los datos del body (JSON)
+// POST /api/v2/user --> crear usuario
 exports.createUser = async (req, res) => {
-    try {
-        const user = await UserService.create(req.body)
-        res.status(200).json(user)
-    } catch (err) {
-        //Si el DNI está repetido o falla alguna validación, devolvemos el error
-        res.status(400).json(mensajeError(err))
-    }
+    const usuario = await UserService.create(req.body)
+    res.status(201).location(`${req.baseUrl}/${usuario._id}`).json(usuario)
 }
 
-//PATCH - Actualizar un usuario
+// PATCH /api/v2/user/:id --> actualizar parcialmente un usuario
 exports.editUser = async (req, res) => {
-    const { id } = req.params
-    try {
-        const userUpdated = await UserService.update(id, req.body)
-        if (userUpdated) {
-            res.status(200).json(userUpdated)
-        } else {
-            res.status(404).json("Usuario no actualizado")
-        }
-    } catch (err) {
-        res.status(400).json(mensajeError(err))
-    }
+    const usuario = await UserService.update(req.params.id, req.body)
+    if (!usuario) throw new ApiError(404, "Usuario no encontrado")
+    res.status(200).json(usuario)
 }
 
-//DELETE - Borrar un usuario
+// DELETE /api/v2/user/:id --> eliminar un usuario
 exports.deleteUser = async (req, res) => {
-    const { id } = req.params
-    try {
-        const userDeleted = await UserService.remove(id)
-        if (userDeleted) {
-            res.status(200).json("Usuario eliminado correctamente")
-        } else {
-            res.status(404).json("Usuario no eliminado")
-        }
-    } catch (err) {
-        //Por ejemplo, si el usuario tiene matrículas (integridad referencial)
-        res.status(400).json(mensajeError(err))
-    }
+    const usuario = await UserService.remove(req.params.id)
+    if (!usuario) throw new ApiError(404, "Usuario no encontrado")
+    res.status(200).json({ message: "Usuario eliminado correctamente" })
 }
