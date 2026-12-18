@@ -1,0 +1,140 @@
+paths:
+  /api/v2/enrollment:
+    get:
+      tags:
+        - Matrículas
+      summary: Listar todas las matrículas
+      description: |
+        Devuelve todas las matrículas ordenadas por fecha de matrícula
+        descendente, con courseId y userId populados (datos reales del curso y
+        del usuario en lugar de ObjectIds). Si no hay devuelve un array vacío.
+      operationId: findAllEnrollments
+      responses:
+        '200':
+          description: Listado de matrículas.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Enrollment'
+        '500':
+          $ref: '#/components/responses/ServerError'
+    post:
+      tags:
+        - Matrículas
+      summary: Crear una matrícula
+      description: |
+        Crea una matrícula. Se aplica la restricción 1:N: un usuario solo puede
+        tener una matrícula activa (pendiente o confirmada) a la vez. Si el
+        usuario ya tiene una matrícula activa se devuelve 409 Conflict. La
+        respuesta incluye los datos populados de curso y usuario.
+      operationId: createEnrollment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EnrollmentInput'
+            example:
+              courseId: "6754a1b2c3d4e5f6a7b8c9d0"
+              userId: "6754a1b2c3d4e5f6a7b8c9d1"
+              status: "pendiente"
+              notes: "Matrícula de prueba"
+      responses:
+        '201':
+          description: Matrícula creada correctamente.
+          headers:
+            Location:
+              description: URL de la matrícula creada.
+              schema:
+                type: string
+                example: /api/v2/enrollment/6754a1b2c3d4e5f6a7b8c9d2
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Enrollment'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/ServerError'
+  /api/v2/enrollment/{id}:
+    parameters:
+      - $ref: '#/components/parameters/MongoId'
+    get:
+      tags:
+        - Matrículas
+      summary: Obtener una matrícula por ID
+      description: |
+        Devuelve la matrícula cuyo ObjectId coincide con id, con courseId y
+        userId populados.
+      operationId: findEnrollmentById
+      responses:
+        '200':
+          description: Matrícula encontrada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Enrollment'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/ServerError'
+    patch:
+      tags:
+        - Matrículas
+      summary: Actualizar parcialmente una matrícula
+      description: |
+        Actualiza solo los campos enviados. Vuelve a comprobar la restricción
+        1:N con los datos resultantes: si se intenta activar una matrícula y el
+        usuario ya tiene otra activa, responde 409 Conflict.
+      operationId: editEnrollment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EnrollmentUpdate'
+            example:
+              status: "confirmada"
+              notes: "Pago recibido"
+      responses:
+        '200':
+          description: Matrícula actualizada correctamente.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Enrollment'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/ServerError'
+    delete:
+      tags:
+        - Matrículas
+      summary: Eliminar una matrícula
+      description: Elimina la matrícula indicada por su ObjectId.
+      operationId: deleteEnrollment
+      responses:
+        '200':
+          description: Matrícula eliminada correctamente.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+              example:
+                message: "Matrícula eliminada correctamente"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/ServerError'

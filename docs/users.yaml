@@ -1,0 +1,164 @@
+paths:
+  /api/v2/user:
+    get:
+      tags:
+        - Usuarios
+      summary: Listar todos los usuarios
+      description: |
+        Devuelve todos los usuarios almacenados en MongoDB ordenados por
+        apellidos y nombre. Si no hay usuarios devuelve un array vacío con 200.
+      operationId: findAllUsers
+      responses:
+        '200':
+          description: Listado de usuarios.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+        '500':
+          $ref: '#/components/responses/ServerError'
+    post:
+      tags:
+        - Usuarios
+      summary: Crear un usuario
+      description: |
+        Crea un usuario con los datos enviados. El DNI es único, el email debe
+        tener formato válido, el teléfono entre 9 y 15 caracteres y la fecha de
+        nacimiento no puede ser futura. Devuelve la cabecera Location.
+      operationId: createUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserInput'
+            example:
+              dni: "12345678Z"
+              firstName: "Ana"
+              lastName: "García López"
+              email: "ana.garcia@example.com"
+              phone: "600123456"
+              birthDate: "1998-05-20"
+              profile: "ALUMNO"
+      responses:
+        '201':
+          description: Usuario creado correctamente.
+          headers:
+            Location:
+              description: URL del usuario creado.
+              schema:
+                type: string
+                example: /api/v2/user/6754a1b2c3d4e5f6a7b8c9d1
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/ServerError'
+  /api/v2/user/buscar:
+    get:
+      tags:
+        - Usuarios
+      summary: Buscar un usuario por DNI
+      description: Devuelve el usuario cuyo DNI coincide con el parámetro de consulta.
+      operationId: findUserByDni
+      parameters:
+        - $ref: '#/components/parameters/DniQuery'
+      responses:
+        '200':
+          description: Usuario encontrado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/ServerError'
+  /api/v2/user/{id}:
+    parameters:
+      - $ref: '#/components/parameters/MongoId'
+    get:
+      tags:
+        - Usuarios
+      summary: Obtener un usuario por ID
+      description: Devuelve el usuario cuyo ObjectId coincide con el parámetro id.
+      operationId: findUserById
+      responses:
+        '200':
+          description: Usuario encontrado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/ServerError'
+    patch:
+      tags:
+        - Usuarios
+      summary: Actualizar parcialmente un usuario
+      description: |
+        Actualiza solo los campos enviados en el cuerpo JSON y vuelve a validar
+        el esquema (DNI, email, teléfono, perfil, fecha de nacimiento).
+      operationId: editUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserUpdate'
+            example:
+              phone: "611222333"
+              profile: "PROFESOR"
+      responses:
+        '200':
+          description: Usuario actualizado correctamente.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/ServerError'
+    delete:
+      tags:
+        - Usuarios
+      summary: Eliminar un usuario
+      description: |
+        Elimina el usuario indicado. Si el usuario tiene matrículas asociadas no
+        se elimina y se devuelve 409 Conflict por integridad referencial.
+      operationId: deleteUser
+      responses:
+        '200':
+          description: Usuario eliminado correctamente.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+              example:
+                message: "Usuario eliminado correctamente"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/ServerError'

@@ -1,0 +1,505 @@
+components:
+  parameters:
+    MongoId:
+      name: id
+      in: path
+      required: true
+      description: ObjectId de MongoDB del recurso (24 caracteres hexadecimales).
+      schema:
+        type: string
+        pattern: '^[a-fA-F0-9]{24}$'
+        example: 6754a1b2c3d4e5f6a7b8c9d0
+    DniQuery:
+      name: dni
+      in: query
+      required: true
+      description: DNI del usuario a buscar (8 números y una letra).
+      schema:
+        type: string
+        pattern: '^[0-9]{8}[A-Za-z]$'
+        example: 12345678Z
+  responses:
+    BadRequest:
+      description: Datos no válidos (validación, JSON mal formado o ID incorrecto).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            status: 400
+            message: "La fecha de fin debe ser posterior a la fecha de inicio"
+    NotFound:
+      description: El recurso solicitado no existe.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            status: 404
+            message: "Curso no encontrado"
+    Conflict:
+      description: Conflicto con el estado actual o con una regla de negocio.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            status: 409
+            message: "El usuario ya tiene una matrícula activa en \"Desarrollo Web con Node.js y Express\". Cancélala antes de matricularlo en otro curso."
+    ServerError:
+      description: Error interno no esperado del servidor.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            status: 500
+            message: "Error interno del servidor"
+  schemas:
+    Error:
+      type: object
+      description: Respuesta de error uniforme de la API.
+      required:
+        - status
+        - message
+      properties:
+        status:
+          type: integer
+          description: Código de estado HTTP.
+          example: 404
+        message:
+          type: string
+          description: Mensaje legible que explica el error.
+          example: "Curso no encontrado"
+        errors:
+          type: array
+          description: Detalle por campo (solo en errores de validación).
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+                example: title
+              message:
+                type: string
+                example: "El título es obligatorio"
+    Message:
+      type: object
+      description: Respuesta genérica de confirmación.
+      required:
+        - message
+      properties:
+        message:
+          type: string
+          example: "Curso eliminado correctamente"
+    Course:
+      type: object
+      description: Curso almacenado en MongoDB.
+      required:
+        - _id
+        - title
+        - description
+        - category
+        - startDate
+        - endDate
+        - location
+        - createdAt
+        - updatedAt
+      properties:
+        _id:
+          type: string
+          example: 6754a1b2c3d4e5f6a7b8c9d0
+        title:
+          type: string
+          example: "Node.js desde cero"
+        description:
+          type: string
+          example: "Curso introductorio de Node.js y Express"
+        category:
+          type: string
+          enum:
+            - Desarrollo Web
+            - Programación
+            - Bases de Datos
+            - Sistemas y Redes
+            - Ciberseguridad
+            - Diseño
+            - Marketing
+          example: "Desarrollo Web"
+        startDate:
+          type: string
+          format: date-time
+          example: "2027-01-15T00:00:00.000Z"
+        endDate:
+          type: string
+          format: date-time
+          example: "2027-03-15T00:00:00.000Z"
+        location:
+          type: string
+          example: "Valencia"
+        createdAt:
+          type: string
+          format: date-time
+          example: "2026-12-18T10:00:00.000Z"
+        updatedAt:
+          type: string
+          format: date-time
+          example: "2026-12-18T10:00:00.000Z"
+    CourseInput:
+      type: object
+      description: Datos necesarios para crear un curso.
+      required:
+        - title
+        - description
+        - category
+        - startDate
+        - endDate
+        - location
+      properties:
+        title:
+          type: string
+          example: "Node.js desde cero"
+        description:
+          type: string
+          example: "Curso introductorio de Node.js y Express"
+        category:
+          type: string
+          enum:
+            - Desarrollo Web
+            - Programación
+            - Bases de Datos
+            - Sistemas y Redes
+            - Ciberseguridad
+            - Diseño
+            - Marketing
+          example: "Desarrollo Web"
+        startDate:
+          type: string
+          format: date
+          example: "2027-01-15"
+        endDate:
+          type: string
+          format: date
+          description: Debe ser posterior a startDate.
+          example: "2027-03-15"
+        location:
+          type: string
+          example: "Valencia"
+    CourseUpdate:
+      type: object
+      description: Datos para actualizar parcialmente un curso (PATCH).
+      minProperties: 1
+      properties:
+        title:
+          type: string
+          example: "Node.js avanzado"
+        description:
+          type: string
+          example: "Curso avanzado de Node.js, Express y MongoDB"
+        category:
+          type: string
+          enum:
+            - Desarrollo Web
+            - Programación
+            - Bases de Datos
+            - Sistemas y Redes
+            - Ciberseguridad
+            - Diseño
+            - Marketing
+          example: "Desarrollo Web"
+        startDate:
+          type: string
+          format: date
+          example: "2027-02-01"
+        endDate:
+          type: string
+          format: date
+          example: "2027-04-30"
+        location:
+          type: string
+          example: "Online"
+    User:
+      type: object
+      description: Usuario almacenado en MongoDB.
+      required:
+        - _id
+        - dni
+        - firstName
+        - lastName
+        - email
+        - phone
+        - birthDate
+        - profile
+        - createdAt
+        - updatedAt
+      properties:
+        _id:
+          type: string
+          example: 6754a1b2c3d4e5f6a7b8c9d1
+        dni:
+          type: string
+          pattern: '^[0-9]{8}[A-Z]$'
+          example: "12345678Z"
+        firstName:
+          type: string
+          example: "Ana"
+        lastName:
+          type: string
+          example: "García López"
+        email:
+          type: string
+          format: email
+          example: "ana.garcia@example.com"
+        phone:
+          type: string
+          example: "600123456"
+        birthDate:
+          type: string
+          format: date-time
+          example: "1998-05-20T00:00:00.000Z"
+        profile:
+          type: string
+          enum:
+            - ADMINISTRADOR
+            - PROFESOR
+            - ALUMNO
+          example: "ALUMNO"
+        createdAt:
+          type: string
+          format: date-time
+          example: "2026-12-18T10:00:00.000Z"
+        updatedAt:
+          type: string
+          format: date-time
+          example: "2026-12-18T10:00:00.000Z"
+    UserInput:
+      type: object
+      description: Datos necesarios para crear un usuario.
+      required:
+        - dni
+        - firstName
+        - lastName
+        - email
+        - phone
+        - birthDate
+      properties:
+        dni:
+          type: string
+          pattern: '^[0-9]{8}[A-Za-z]$'
+          example: "12345678Z"
+        firstName:
+          type: string
+          example: "Ana"
+        lastName:
+          type: string
+          example: "García López"
+        email:
+          type: string
+          format: email
+          example: "ana.garcia@example.com"
+        phone:
+          type: string
+          example: "600123456"
+        birthDate:
+          type: string
+          format: date
+          description: No puede ser una fecha futura.
+          example: "1998-05-20"
+        profile:
+          type: string
+          enum:
+            - ADMINISTRADOR
+            - PROFESOR
+            - ALUMNO
+          default: ALUMNO
+          example: "ALUMNO"
+    UserUpdate:
+      type: object
+      description: Datos para actualizar parcialmente un usuario (PATCH).
+      minProperties: 1
+      properties:
+        dni:
+          type: string
+          pattern: '^[0-9]{8}[A-Za-z]$'
+          example: "12345678Z"
+        firstName:
+          type: string
+          example: "Ana"
+        lastName:
+          type: string
+          example: "García López"
+        email:
+          type: string
+          format: email
+          example: "ana.garcia@example.com"
+        phone:
+          type: string
+          example: "611222333"
+        birthDate:
+          type: string
+          format: date
+          example: "1998-05-20"
+        profile:
+          type: string
+          enum:
+            - ADMINISTRADOR
+            - PROFESOR
+            - ALUMNO
+          example: "PROFESOR"
+    PopulatedCourse:
+      type: object
+      description: Datos resumidos del curso incluidos por populate en las matrículas.
+      properties:
+        _id:
+          type: string
+          example: 6754a1b2c3d4e5f6a7b8c9d0
+        title:
+          type: string
+          example: "Node.js desde cero"
+        category:
+          type: string
+          example: "Desarrollo Web"
+        startDate:
+          type: string
+          format: date-time
+          example: "2027-01-15T00:00:00.000Z"
+        endDate:
+          type: string
+          format: date-time
+          example: "2027-03-15T00:00:00.000Z"
+        location:
+          type: string
+          example: "Valencia"
+    PopulatedUser:
+      type: object
+      description: Datos resumidos del usuario incluidos por populate en las matrículas.
+      properties:
+        _id:
+          type: string
+          example: 6754a1b2c3d4e5f6a7b8c9d1
+        dni:
+          type: string
+          example: "12345678Z"
+        firstName:
+          type: string
+          example: "Ana"
+        lastName:
+          type: string
+          example: "García López"
+        email:
+          type: string
+          example: "ana.garcia@example.com"
+        profile:
+          type: string
+          example: "ALUMNO"
+    Enrollment:
+      type: object
+      description: |
+        Matrícula almacenada en MongoDB. En las consultas (GET) courseId y
+        userId se devuelven populados como objetos; en las operaciones de
+        escritura (POST/PATCH/DELETE) se devuelven populados tras guardar.
+      required:
+        - _id
+        - courseId
+        - userId
+        - enrollmentDate
+        - status
+        - notes
+        - createdAt
+        - updatedAt
+      properties:
+        _id:
+          type: string
+          example: 6754a1b2c3d4e5f6a7b8c9d2
+        courseId:
+          oneOf:
+            - type: string
+              pattern: '^[a-fA-F0-9]{24}$'
+              description: ObjectId del curso.
+            - $ref: '#/components/schemas/PopulatedCourse'
+        userId:
+          oneOf:
+            - type: string
+              pattern: '^[a-fA-F0-9]{24}$'
+              description: ObjectId del usuario.
+            - $ref: '#/components/schemas/PopulatedUser'
+        enrollmentDate:
+          type: string
+          format: date-time
+          example: "2026-12-18T10:00:00.000Z"
+        status:
+          type: string
+          enum:
+            - pendiente
+            - confirmada
+            - cancelada
+          example: "pendiente"
+        notes:
+          type: string
+          example: "Matrícula de prueba"
+        createdAt:
+          type: string
+          format: date-time
+          example: "2026-12-18T10:00:00.000Z"
+        updatedAt:
+          type: string
+          format: date-time
+          example: "2026-12-18T10:00:00.000Z"
+    EnrollmentInput:
+      type: object
+      description: Datos necesarios para crear una matrícula.
+      required:
+        - courseId
+        - userId
+      properties:
+        courseId:
+          type: string
+          pattern: '^[a-fA-F0-9]{24}$'
+          example: 6754a1b2c3d4e5f6a7b8c9d0
+        userId:
+          type: string
+          pattern: '^[a-fA-F0-9]{24}$'
+          example: 6754a1b2c3d4e5f6a7b8c9d1
+        enrollmentDate:
+          type: string
+          format: date-time
+          description: Si no se envía, se usa la fecha actual.
+          example: "2026-12-18T10:00:00.000Z"
+        status:
+          type: string
+          enum:
+            - pendiente
+            - confirmada
+            - cancelada
+          default: pendiente
+          example: "pendiente"
+        notes:
+          type: string
+          example: "Matrícula de prueba"
+    EnrollmentUpdate:
+      type: object
+      description: Datos para actualizar parcialmente una matrícula (PATCH).
+      minProperties: 1
+      properties:
+        courseId:
+          type: string
+          pattern: '^[a-fA-F0-9]{24}$'
+          example: 6754a1b2c3d4e5f6a7b8c9d0
+        userId:
+          type: string
+          pattern: '^[a-fA-F0-9]{24}$'
+          example: 6754a1b2c3d4e5f6a7b8c9d1
+        enrollmentDate:
+          type: string
+          format: date-time
+          example: "2026-12-18T10:00:00.000Z"
+        status:
+          type: string
+          enum:
+            - pendiente
+            - confirmada
+            - cancelada
+          example: "confirmada"
+        notes:
+          type: string
+          example: "Pago recibido"

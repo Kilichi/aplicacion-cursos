@@ -1,0 +1,46 @@
+openapi: 3.0.3
+info:
+  title: API REST - Academia (Cursos, Usuarios y Matrículas)
+  version: 2.0.0
+  description: |
+    Documentación OpenAPI 3.0.3 del servicio web REST (CSR) del proyecto
+    **aplicacion-cursos**, una academia gestionada con Node.js, Express y
+    MongoDB (Mongoose).
+
+    La API expone las operaciones CRUD de **cursos**, **usuarios** y
+    **matrículas** en formato JSON bajo el prefijo `/api/v2`.
+
+    - Todas las peticiones y respuestas usan `application/json`.
+    - Los errores siguen un formato uniforme: `{ "status": 400, "message": "..." }`.
+    - Las operaciones de creación devuelven `201 Created` y cabecera `Location`.
+    - Las reglas de negocio (DNI único, fechas coherentes, una matrícula activa
+      por usuario e integridad referencial) se validan en el servidor.
+    - La especificación se sirve también en `/api-docs.json` y la interfaz
+      interactiva Swagger UI en `/api-docs`.
+servers:
+  - url: http://localhost:3010
+    description: Servidor local (el puerto se ajusta en tiempo de ejecución)
+tags:
+  - name: Cursos
+    description: Gestión de cursos almacenados en MongoDB.
+  - name: Usuarios
+    description: Gestión de usuarios (administradores, profesores y alumnos).
+  - name: Matrículas
+    description: Gestión de matrículas con populate y restricción 1:N.
+paths:
+  /api/v2/course:
+    $ref: './courses.yaml#/paths/~1api~1v2~1course'
+  /api/v2/course/{id}:
+    $ref: './courses.yaml#/paths/~1api~1v2~1course~1{id}'
+  /api/v2/user:
+    $ref: './users.yaml#/paths/~1api~1v2~1user'
+  /api/v2/user/buscar:
+    $ref: './users.yaml#/paths/~1api~1v2~1user~1buscar'
+  /api/v2/user/{id}:
+    $ref: './users.yaml#/paths/~1api~1v2~1user~1{id}'
+  /api/v2/enrollment:
+    $ref: './enrollments.yaml#/paths/~1api~1v2~1enrollment'
+  /api/v2/enrollment/{id}:
+    $ref: './enrollments.yaml#/paths/~1api~1v2~1enrollment~1{id}'
+components:
+  $ref: './components.yaml#/components'
