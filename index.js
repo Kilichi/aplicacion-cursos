@@ -21,6 +21,7 @@ const userURL = `/api/${process.env.API_VERSION}/user`
 const courseRoutes = require("./routes/course.routes")
 const courseCsrRoutes = require("./routes/course.csr.routes")
 const userRoutes = require("./routes/user.routes")
+const userCsrRoutes = require("./routes/user.csr.routes")
 const enrollmentRoutes = require("./routes/enrollment.routes")
 const enrollmentCsrRoutes = require("./routes/enrollement.csr.routes")
 
@@ -68,6 +69,7 @@ app.use("/matriculas", enrollmentRoutes)
 
 // Propias del CSR
 app.use(courseURL, courseCsrRoutes)
+app.use(userURL, userCsrRoutes)
 app.use(enrollmentURL,enrollmentCsrRoutes)
 //Rutas por defecto (cualquier ruta que no exista)
 app.use((req, res) => {
