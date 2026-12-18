@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Manual API REST - Academia (Proyecto Parte II)</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: #0f172a; background: #fff; }
+  @page { size: A4; margin: 0; }
+  .page {
+    width: 210mm; height: 297mm; padding: 17mm 15mm 16mm 15mm;
+    position: relative; page-break-after: always; overflow: hidden;
+    display: flex; flex-direction: column; background: #fff;
+  }
+  .page:last-child { page-break-after: auto; }
+  .page-header {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 8pt; color: #64748b; border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 2mm; margin-bottom: 4mm; flex: 0 0 auto;
+  }
+  .page-header strong { color: #1d4ed8; }
+  .page-footer {
+    position: absolute; left: 15mm; right: 15mm; bottom: 7mm;
+    display: flex; justify-content: space-between; font-size: 7.5pt; color: #64748b;
+    border-top: 1px solid #cbd5e1; padding-top: 2mm;
+  }
+  .content { flex: 1 1 auto; min-height: 0; }
+  h1 { font-size: 21pt; color: #1e3a8a; margin: 0 0 4mm 0; }
+  h2 { font-size: 14pt; color: #1d4ed8; margin: 0 0 3mm 0; border-bottom: 2px solid #dbeafe; padding-bottom: 1.5mm; }
+  h3 { font-size: 11pt; color: #0f172a; margin: 3mm 0 1.5mm 0; }
+  p { font-size: 9.5pt; line-height: 1.42; margin: 0 0 2.5mm 0; text-align: justify; }
+  ul, ol { font-size: 9.5pt; line-height: 1.4; margin: 0 0 2.5mm 0; padding-left: 5mm; }
+  li { margin-bottom: 1mm; }
+  code { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 8.5pt; background: #f1f5f9; padding: 0.3mm 1mm; border-radius: 2px; color: #0f172a; }
+  pre { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 7.6pt; line-height: 1.32; background: #0f172a; color: #e2e8f0; padding: 3mm 3.5mm; border-radius: 3px; margin: 1.5mm 0 3mm 0; white-space: pre-wrap; word-break: break-word; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin: 1.5mm 0 3mm 0; }
+  th { background: #1e3a8a; color: #fff; text-align: left; padding: 1.6mm 2mm; font-weight: 600; }
+  td { border-bottom: 1px solid #e2e8f0; padding: 1.5mm 2mm; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .shot { width: 100%; border: 1px solid #cbd5e1; border-radius: 3px; margin: 2mm 0 1.5mm 0; display: block; }
+  .caption { font-size: 7.8pt; color: #475569; font-style: italic; margin: 0 0 3mm 0; }
+  .note { background: #eff6ff; border-left: 3px solid #2563eb; padding: 2.5mm 3mm; font-size: 8.8pt; margin: 2mm 0 3mm 0; line-height: 1.38; }
+  .success { background: #f0fdf4; border-left: 3px solid #16a34a; padding: 2.5mm 3mm; font-size: 8.8pt; margin: 2mm 0 3mm 0; line-height: 1.38; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .badge { display: inline-block; padding: 1mm 2.5mm; border-radius: 999px; font-size: 7.5pt; font-weight: 700; letter-spacing: .4px; }
+  .b-blue { background: #dbeafe; color: #1e40af; }
+  .b-green { background: #dcfce7; color: #166534; }
+  .b-amber { background: #fef3c7; color: #92400e; }
+  .b-gray { background: #e2e8f0; color: #334155; }
+  .toc { list-style: none; padding: 0; margin: 4mm 0 0 0; }
+  .toc li { display: flex; align-items: baseline; font-size: 10.5pt; padding: 2.2mm 0; border-bottom: 1px dotted #cbd5e1; }
+  .toc .num { font-weight: 700; color: #1d4ed8; width: 10mm; }
+  .toc .title { flex: 1; }
+  .toc .page { font-weight: 700; color: #1e3a8a; }
+
+  /* Portada */
+  .cover {
+    width: 210mm; height: 297mm; position: relative; page-break-after: always; overflow: hidden;
+    background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 55%, #1d4ed8 100%); color: #fff;
+    padding: 22mm 20mm 18mm 20mm; display: flex; flex-direction: column;
+  }
+  .cover::after {
+    content: ""; position: absolute; right: -35mm; top: 85mm; width: 130mm; height: 130mm;
+    border-radius: 50%; background: rgba(255,255,255,.06);
+  }
+  .cover-top { display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 1; }
+  .logos { display: flex; gap: 3mm; }
+  .logo {
+    width: 19mm; height: 19mm; border-radius: 50%; background: rgba(255,255,255,.95); color: #1e3a8a;
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 8pt; letter-spacing: .3px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.25); text-align: center; line-height: 1.05;
+  }
+  .cover-tag { font-size: 9pt; letter-spacing: 1.5px; text-transform: uppercase; opacity: .85; text-align: right; }
+  .cover-main { margin-top: 48mm; position: relative; z-index: 1; }
+  .cover-kicker { font-size: 10pt; letter-spacing: 2px; text-transform: uppercase; color: #bfdbfe; margin-bottom: 4mm; }
+  .cover h1 { font-size: 34pt; line-height: 1.08; color: #fff; margin: 0 0 5mm 0; }
+  .cover h2 { font-size: 15pt; color: #dbeafe; border: 0; font-weight: 500; margin: 0 0 8mm 0; padding: 0; }
+  .cover-line { width: 32mm; height: 3px; background: #38bdf8; margin-bottom: 8mm; }
+  .cover-meta { margin-top: auto; position: relative; z-index: 1; background: rgba(15,23,42,.45); border: 1px solid rgba(255,255,255,.18); border-radius: 5px; padding: 6mm 7mm; }
+  .cover-meta table { margin: 0; font-size: 9.5pt; color: #e2e8f0; }
+  .cover-meta td { border-bottom: 1px solid rgba(255,255,255,.12); padding: 2mm 1mm; background: transparent !important; }
+  .cover-meta td:first-child { width: 38mm; color: #93c5fd; font-weight: 600; }
+  .cover-foot { margin-top: 4mm; display: flex; justify-content: space-between; font-size: 8.5pt; color: #bfdbfe; position: relative; z-index: 1; }
+</style>
+</head>
+<body>
+
+<!-- ===================== PÁGINA 1: PORTADA ===================== -->
+<section class="cover">
+  <div class="cover-top">
+    <div class="logos">
+      <div class="logo">CENTRO</div>
+      <div class="logo">GVA</div>
+      <div class="logo">FSE</div>
+    </div>
+    <div class="cover-tag">Proyecto Intermodular<br>Curso 2026 / 2027</div>
+  </div>
+
+  <div class="cover-main">
+    <div class="cover-kicker">Proyecto (Parte II) · Servicio Web REST</div>
+    <h1>API REST Academia</h1>
+    <div class="cover-line"></div>
+    <h2>Manual de usuario y documentación del servicio web<br>Node.js · Express · MongoDB · Swagger / OpenAPI 3</h2>
+  </div>
+
+  <div class="cover-meta">
+    <table>
+      <tr><td>Alumno</td><td>Jose Poveda Sabater</td></tr>
+      <tr><td>Grupo</td><td>Jose Poveda · Ibai Hernández Ruiz · Alejandro Sanchiz</td></tr>
+      <tr><td>Repositorio</td><td>github.com/Kilichi/aplicacion-cursos (rama V2)</td></tr>
+      <tr><td>Documentación</td><td>Swagger UI: /api-docs · OpenAPI 3.0.3: /api-docs.json</td></tr>
+      <tr><td>Fecha</td><td>18 de diciembre de 2026</td></tr>
+    </table>
+  </div>
+  <div class="cover-foot">
+    <span>Proyecto: aplicacion-cursos</span>
+    <span>Servicio web REST documentado con Swagger/OpenAPI 3</span>
+  </div>
+</section>
+
+<!-- ===================== PÁGINA 2: ÍNDICE ===================== -->
+<section class="page">
+  <div class="page-header"><span><strong>API REST Academia</strong> · Manual de usuario</span><span>Proyecto Parte II</span></div>
+  <div class="content">
+    <h1>Índice</h1>
+    <ul class="toc">
+      <li><span class="num">1</span><span class="title">Introducción y objetivo</span><span class="page">3</span></li>
+      <li><span class="num">2</span><span class="title">Puesta en marcha y URLs de la aplicación</span><span class="page">3</span></li>
+      <li><span class="num">3</span><span class="title">Arquitectura y estructura del proyecto</span><span class="page">3</span></li>
+      <li><span class="num">4</span><span class="title">Documentación Swagger / OpenAPI 3</span><span class="page">4</span></li>
+      <li><span class="num">4.1</span><span class="title">Interfaz Swagger UI y ejemplo de operación documentada</span><span class="page">4–5</span></li>
+      <li><span class="num">5</span><span class="title">Verificación del funcionamiento con Swagger UI</span><span class="page">6</span></li>
+      <li><span class="num">5.1</span><span class="title">Listado de cursos (GET /api/v2/course)</span><span class="page">6</span></li>
+      <li><span class="num">5.2</span><span class="title">Listado de matrículas con populate (GET /api/v2/enrollment)</span><span class="page">7</span></li>
+      <li><span class="num">5.3</span><span class="title">Respuesta de error 404 en JSON y códigos HTTP</span><span class="page">8</span></li>
+      <li><span class="num">6</span><span class="title">Consumo del servicio: curl, Insomnia y fetch</span><span class="page">9</span></li>
+      <li><span class="num">7</span><span class="title">Pruebas automatizadas y checklist RA7</span><span class="page">10</span></li>
+    </ul>
+
+    <div class="note" style="margin-top:8mm">
+      <strong>Resumen del proyecto.</strong> Esta aplicación transforma el proyecto MVC de la Parte I en un
+      servicio web REST 100 % JSON (CSR) sin perder las vistas EJS originales. La API está versionada
+      bajo <code>/api/v2</code>, documentada con OpenAPI 3 / Swagger UI, puede consumirse desde Insomnia,
+      Swagger, <code>curl</code> o cualquier cliente HTTP y cuenta con pruebas de integración automatizadas.
+    </div>
+
+    <table style="margin-top:6mm">
+      <tr><th>Recurso</th><th>URL</th></tr>
+      <tr><td>Aplicación SSR (vistas EJS)</td><td><code>http://localhost:3010/</code></td></tr>
+      <tr><td>API REST (CSR, JSON)</td><td><code>http://localhost:3010/api/v2</code></td></tr>
+      <tr><td>Swagger UI</td><td><code>http://localhost:3010/api-docs</code></td></tr>
+      <tr><td>Especificación OpenAPI (JSON)</td><td><code>http://localhost:3010/api-docs.json</code></td></tr>
+    </table>
+  </div>
+  <div class="page-footer"><span>aplicacion-cursos · Rama V2</span><span>Página 2 de 10</span></div>
+</section>
+
+<!-- ===================== PÁGINA 3: INTRO + ARQUITECTURA ===================== -->
+<section class="page">
+  <div class="page-header"><span><strong>API REST Academia</strong> · Manual de usuario</span><span>Proyecto Parte II</span></div>
+  <div class="content">
+    <h2>1. Introducción y objetivo</h2>
+    <p>
+      El objetivo de esta segunda parte es convertir el proyecto de gestión de una academia en un
+      <strong>servicio web REST</strong> que devuelva información en formato JSON, manteniendo intactas las
+      vistas EJS de la Parte I. La API permite gestionar <strong>cursos</strong>, <strong>usuarios</strong>
+      (administradores, profesores y alumnos) y <strong>matrículas</strong> con todas sus reglas de negocio.
+    </p>
+
+    <h2>2. Puesta en marcha y URLs de la aplicación</h2>
+    <p>Requisitos: Node.js y MongoDB local escuchando en <code>127.0.0.1:27017</code>.</p>
+    <pre>npm install
+cp example.env .env      # PUERTO=3010, API_VERSION=v2, MONGODB_URI, SWAGGER_DOCS, CORS_ORIGIN
+npm run seed             # carga datos de ejemplo en MongoDB
+npm run dev              # inicia el servidor en http://localhost:3010
+npm test                 # ejecuta las pruebas de integración de la API</pre>
+    <p>
+      Con el servidor arrancado: la aplicación SSR está en <code>http://localhost:3010/</code>, la API REST en
+      <code>http://localhost:3010/api/v2</code>, Swagger UI en <code>/api-docs</code> y la especificación
+      OpenAPI en JSON en <code>/api-docs.json</code>.
+    </p>
+
+    <h2>3. Arquitectura y estructura del proyecto</h2>
+    <p>
+      Se sigue una arquitectura <strong>MVC por capas</strong> con separación entre la lógica de negocio y la
+      capa HTTP. Los servicios son reutilizados tanto por los controladores SSR como por los controladores
+      CSR de la API.
+    </p>
+    <table>
+      <tr><th>Capa / carpeta</th><th>Responsabilidad</th></tr>
+      <tr><td><code>routes/</code></td><td>Endpoints SSR y CSR (<code>*.csr.routes.js</code>). Rutas CSR envueltas con <code>asyncHandler</code>.</td></tr>
+      <tr><td><code>controllers/</code></td><td>Controladores SSR (renderizan EJS) y CSR (<code>*.csr.controller.js</code>, responden JSON).</td></tr>
+      <tr><td><code>services/</code></td><td>Reglas de negocio y acceso a datos: validaciones, populate, restricción 1:N e integridad referencial.</td></tr>
+      <tr><td><code>models/</code></td><td>Esquemas Mongoose (<code>Course</code>, <code>User</code>, <code>Enrollment</code>), validaciones e índices.</td></tr>
+      <tr><td><code>app.js</code> / <code>index.js</code></td><td>Configuración de Express, CORS, Swagger, manejo central de errores / arranque y conexión a MongoDB.</td></tr>
+      <tr><td><code>swagger/</code> y <code>docs/*.yaml</code></td><td>Especificación OpenAPI 3.0.3 modular y montaje de Swagger UI.</td></tr>
+      <tr><td><code>tests/</code></td><td>Pruebas de integración con <code>node:test</code> y <code>supertest</code>.</td></tr>
+    </table>
+
+    <div class="note">
+      <strong>Reglas de negocio expuestas por la API:</strong> DNI único y válido, email y teléfono validados,
+      fecha de fin posterior a la de inicio (también en <code>PATCH</code>), una sola matrícula activa por
+      usuario (índice único parcial + comprobación en servicio), no borrar cursos o usuarios con matrículas
+      (<code>409 Conflict</code>) y populate de curso/usuario en matrículas.
+    </div>
+  </div>
+  <div class="page-footer"><span>aplicacion-cursos · Rama V2</span><span>Página 3 de 10</span></div>
+</section>
+
+<!-- ===================== PÁGINA 4: SWAGGER ===================== -->
+<section class="page">
+  <div class="page-header"><span><strong>API REST Academia</strong> · Manual de usuario</span><span>Proyecto Parte II</span></div>
+  <div class="content">
+    <h2>4. Documentación Swagger / OpenAPI 3</h2>
+    <p>
+      La API está documentada mediante el estándar <strong>OpenAPI 3.0.3</strong> en archivos YAML
+      (<code>docs/openapi.yaml</code>, <code>courses.yaml</code>, <code>users.yaml</code>,
+      <code>enrollments.yaml</code> y <code>components.yaml</code>). El módulo <code>swagger/swagger.js</code>
+      resuelve los <code>$ref</code> externos y monta <strong>Swagger UI</strong> en <code>/api-docs</code>.
+      La documentación incluye los 16 endpoints, parámetros, esquemas, ejemplos, cabecera
+      <code>Location</code> y respuestas de error 400/404/409/500.
+    </p>
+    <img class="shot" src="img/01_swagger_portada.png" alt="Portada de Swagger UI">
+    <p class="caption">
+      Captura 1. Portada de Swagger UI en <code>http://localhost:3010/api-docs</code>: título, versión 2.0.0,
+      descripción del contrato, servidor local y etiquetas de Cursos, Usuarios y Matrículas.
+    </p>
+    <div class="grid-2">
+      <div>
+        <h3>Archivos de especificación</h3>
+        <ul>
+          <li><code>openapi.yaml</code>: raíz y <code>$ref</code> a recursos.</li>
+          <li><code>courses.yaml</code>: 5 operaciones de cursos.</li>
+          <li><code>users.yaml</code>: 6 operaciones de usuarios.</li>
+          <li><code>enrollments.yaml</code>: 5 operaciones de matrículas.</li>
+          <li><code>components.yaml</code>: esquemas y respuestas reutilizables.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Acceso a la documentación</h3>
+        <ul>
+          <li>Swagger UI interactivo: <code>/api-docs</code></li>
+          <li>Especificación JSON: <code>/api-docs.json</code></li>
+          <li>Colección Insomnia: <code>docs/aplicacion-cursos-csr.insomnia.yaml</code></li>
+          <li>README y memoria RA7 en el repositorio.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer"><span>aplicacion-cursos · Rama V2</span><span>Página 4 de 10</span></div>
+</section>
+
+<!-- ===================== PÁGINA 5: POST DOCUMENTADO ===================== -->
+<section class="page">
+  <div class="page-header"><span><strong>API REST Academia</strong> · Manual de usuario</span><span>Proyecto Parte II</span></div>
+  <div class="content">
+    <h2>4.1. Ejemplo de operación documentada: POST /api/v2/course</h2>
+    <p>
+      Al desplegar cualquier operación en Swagger UI se muestran su descripción, parámetros, cuerpo de
+      petición con ejemplos, respuestas documentadas y el esquema de datos. En la captura siguiente se ve
+      la operación de creación de curso con el ejemplo <em>«Curso de Node.js»</em> y la respuesta
+      <code>201 Created</code>.
+    </p>
+    <img class="shot" src="img/05_swagger_post_curso.png" alt="Documentación POST /api/v2/course">
+    <p class="caption">
+      Captura 2. Operación <code>POST /api/v2/course</code> desplegada en Swagger UI: ejemplo de petición,
+      esquema de respuesta 201 y cabecera <code>Location</code> documentada.
+    </p>
+    <h3>Operaciones documentadas en OpenAPI</h3>
+    <table>
+      <tr><th>Recurso</th><th>Método y ruta</th><th>Respuesta éxito</th></tr>
+      <tr><td>Cursos</td><td><code>GET/POST /api/v2/course</code> · <code>GET/PATCH/DELETE /api/v2/course/{id}</code></td><td>200 / 201 / 200 / 200 / 200</td></tr>
+      <tr><td>Usuarios</td><td><code>GET/POST /api/v2/user</code> · <code>GET /buscar</code> · <code>GET/PATCH/DELETE /{id}</code></td><td>200 / 201 / 200 / 200 / 200 / 200</td></tr>
+      <tr><td>Matrículas</td><td><code>GET/POST /api/v2/enrollment</code> · <code>GET/PATCH/DELETE /{id}</code></td><td>200 / 201 / 200 / 200 / 200</td></tr>
+    </table>
+  </div>
+  <div class="page-footer"><span>aplicacion-cursos · Rama V2</span><span>Página 5 de 10</span></div>
+</section>
+
+<!-- ===================== PÁGINA 6: GET CURSOS ===================== -->
+<section class="page">
+  <div class="page-header"><span><strong>API REST Academia</strong> · Manual de usuario</span><span>Proyecto Parte II</span></div>
+  <div class="content">
+    <h2>5. Verificación con Swagger UI — GET /api/v2/course</h2>
+    <p>
+      Para verificar el funcionamiento se ha usado el propio cliente REST integrado en Swagger UI
+      (<em>Try it out → Execute</em>) contra el servidor real con datos de ejemplo cargados con
+      <code>npm run seed</code>.
+    </p>
+    <img class="shot" src="img/02_swagger_get_cursos.png" alt="Ejecución GET /api/v2/course">
+    <p class="caption">
+      Captura 3. Ejecución real de <code>GET /api/v2/course</code>: código <strong>200</strong>, cabecera
+      <code>access-control-allow-origin: *</code> y cuerpo JSON con el listado de cursos.
+    </p>
+    <div class="success">
+      <strong>Resultado:</strong> la petición devuelve <code>200 OK</code> con un array JSON de cursos.
+      Se comprueba así el listado, el formato JSON, la cabecera CORS y que las fechas y campos del modelo
+      se serializan correctamente. La misma respuesta puede obtenerse con
+      <code>curl http://localhost:3010/api/v2/course</code> o desde Insomnia.
+    </div>
+  </div>
+  <div class="page-footer"><span>aplicacion-cursos · Rama V2</span><span>Página 6 de 10</span></div>
+</section>
+
+<!-- ===================== PÁGINA 7: GET MATRÍCULAS ===================== -->
+<section class="page">
+  <div class="page-header"><span><strong>API REST Academia</strong> · Manual de usuario</span><span>Proyecto Parte II</span></div>
+  <div class="content">
+    <h2>5.2. Verificación con Swagger UI — GET /api/v2/enrollment</h2>
+    <p>
+      El listado de matrículas devuelve los documentos con <code>courseId</code> y <code>userId</code>
+      populados: en lugar de ObjectIds se muestran los datos reales del curso (título, categoría, fechas,
+      ubicación) y del usuario (DNI, nombre, apellidos, email, perfil).
+    </p>
+    <img class="shot" src="img/03_swagger_get_matriculas.png" alt="Ejecución GET /api/v2/enrollment">
+    <p class="caption">
+      Captura 4. Ejecución real de <code>GET /api/v2/enrollment</code>: código <strong>200</strong> y JSON
+      con matrículas populadas (curso y usuario anidados en lugar de IDs).
+    </p>
+    <div class="success">
+      <strong>Resultado:</strong> se verifica el <code>populate</code> de Mongoose, la ordenación por fecha
+      de matrícula descendente y la serialización JSON de las referencias. El endpoint
+      <code>GET /api/v2/enrollment/{id}</code> también está implementado y documentado en Swagger.
+    </div>
+  </div>
+  <div class="page-footer"><span>aplicacion-cursos · Rama V2</span><span>Página 7 de 10</span></div>
+</section>
+
+<!-- ===================== PÁGINA 8: ERROR 404 + TABLA CÓDIGOS ===================== -->
+<section class="page">
+  <div class="page-header"><span><strong>API REST Academia</strong> · Manual de usuario</span><span>Proyecto Parte II</span></div>
+  <div class="content">
+    <h2>5.3. Verificación de errores: 404 JSON y códigos HTTP</h2>
+    <p>
+      Todas las rutas <code>/api/...</code> devuelven errores en JSON con el formato uniforme
+      <code>{ "status": &lt;código&gt;, "message": "..." }</code>, nunca HTML. En la captura se solicita un
+      curso con un ID inexistente desde Swagger UI y se obtiene <strong>404 Not Found</strong> en JSON.
+    </p>
+    <img class="shot" src="img/04_swagger_error_404.png" alt="Error 404 JSON en Swagger UI">
+    <p class="caption">
+      Captura 5. Ejecución de <code>GET /api/v2/course/{id}</code> con un ID inexistente: respuesta
+      <strong>404</strong> con cuerpo JSON <code>{"status":404,"message":"Curso no encontrado"}</code>.
+    </p>
+    <h3>Códigos de estado y significado</h3>
+    <table>
+      <tr><th>Código</th><th>Uso en la API</th><th>Ejemplo</th></tr>
+      <tr><td><span class="badge b-green">200 OK</span></td><td>Consulta, actualización o borrado correcto</td><td>Listado de cursos, PATCH de usuario</td></tr>
+      <tr><td><span class="badge b-green">201 Created</span></td><td>Recurso creado + cabecera <code>Location</code></td><td>POST curso/usuario/matrícula</td></tr>
+      <tr><td><span class="badge b-amber">400 Bad Request</span></td><td>Validación, fechas incoherentes, ID inválido, JSON mal formado</td><td>Campo obligatorio vacío, ObjectId incorrecto</td></tr>
+      <tr><td><span class="badge b-gray">404 Not Found</span></td><td>Recurso o ruta inexistente</td><td>Curso no encontrado, ruta /api desconocida</td></tr>
+      <tr><td><span class="badge b-blue">409 Conflict</span></td><td>Regla de negocio o duplicado</td><td>DNI repetido, segunda matrícula activa, borrar curso con matrículas</td></tr>
+      <tr><td><span class="badge b-amber">500 Server Error</span></td><td>Error interno no esperado</td><td>Fallo de conexión o excepción no controlada</td></tr>
+    </table>
+  </div>
+  <div class="page-footer"><span>aplicacion-cursos · Rama V2</span><span>Página 8 de 10</span></div>
+</section>
+
+<!-- ===================== PÁGINA 9: CONSUMO ===================== -->
+<section class="page">
+  <div class="page-header"><span><strong>API REST Academia</strong> · Manual de usuario</span><span>Proyecto Parte II</span></div>
+  <div class="content">
+    <h2>6. Consumo del servicio: curl, Insomnia y fetch</h2>
+    <p>
+      La API puede consumirse desde cualquier cliente HTTP. La colección Insomnia
+      <code>docs/aplicacion-cursos-csr.insomnia.yaml</code> incluye todas las peticiones, un entorno con
+      <code>baseUrl=http://localhost:3010</code>, <code>apiVersion=v2</code>, <code>dni=12345678Z</code> y
+      peticiones encadenadas por el <code>_id</code> devuelto al crear un recurso.
+    </p>
+    <h3>Ejemplos con curl</h3>
+    <pre># Listar cursos
+curl http://localhost:3010/api/v2/course
+
+# Crear un curso
+curl -X POST http://localhost:3010/api/v2/course \
+  -H "Content-Type: application/json" \
+  -d '{"title":"Node.js desde cero","description":"Curso introductorio","category":"Desarrollo Web","startDate":"2027-01-15","endDate":"2027-03-15","location":"Valencia"}'
+
+# Crear un usuario
+curl -X POST http://localhost:3010/api/v2/user \
+  -H "Content-Type: application/json" \
+  -d '{"dni":"12345678Z","firstName":"Ana","lastName":"García López","email":"ana.garcia@example.com","phone":"600123456","birthDate":"1998-05-20","profile":"ALUMNO"}'
+
+# Buscar usuario por DNI
+curl "http://localhost:3010/api/v2/user/buscar?dni=12345678Z"
+
+# Crear matrícula (sustituir los IDs por los devueltos arriba)
+curl -X POST http://localhost:3010/api/v2/enrollment \
+  -H "Content-Type: application/json" \
+  -d '{"courseId":"&lt;ID_CURSO&gt;","userId":"&lt;ID_USUARIO&gt;","status":"pendiente","notes":"Matrícula de prueba"}'
+
+# Actualizar parcialmente una matrícula
+curl -X PATCH http://localhost:3010/api/v2/enrollment/&lt;ID_MATRICULA&gt; \
+  -H "Content-Type: application/json" \
+  -d '{"status":"confirmada","notes":"Pago recibido"}'
+
+# Eliminar una matrícula
+curl -X DELETE http://localhost:3010/api/v2/enrollment/&lt;ID_MATRICULA&gt;</pre>
+
+    <h3>Ejemplo de consumo con fetch (JavaScript)</h3>
+    <pre>const res = await fetch("http://localhost:3010/api/v2/course", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    title: "Node.js desde cero", description: "Curso introductorio",
+    category: "Desarrollo Web", startDate: "2027-01-15",
+    endDate: "2027-03-15", location: "Valencia"
+  })
+})
+console.log(res.status) // 201
+const curso = await res.json() // { _id, title, ... }</pre>
+    <div class="note">
+      <strong>CORS:</strong> el middleware <code>cors</code> permite consumir la API desde un frontend en
+      otro origen (origen configurable con <code>CORS_ORIGIN</code> en el <code>.env</code>).
+    </div>
+  </div>
+  <div class="page-footer"><span>aplicacion-cursos · Rama V2</span><span>Página 9 de 10</span></div>
+</section>
+
+<!-- ===================== PÁGINA 10: TEST + CHECKLIST ===================== -->
+<section class="page">
+  <div class="page-header"><span><strong>API REST Academia</strong> · Manual de usuario</span><span>Proyecto Parte II</span></div>
+  <div class="content">
+    <h2>7. Pruebas automatizadas y checklist RA7</h2>
+    <p>
+      Las pruebas de integración están en <code>tests/api.test.js</code> y se ejecutan con
+      <code>npm test</code> (Node.js <code>node:test</code> + <code>supertest</code>). Usan una base de
+      datos MongoDB exclusiva <code>academia_cursos_test</code> que se elimina al finalizar.
+    </p>
+    <pre>✔ SSR, Swagger UI y especificación OpenAPI están disponibles
+✔ La API vacía devuelve 200 con array vacío y cabecera CORS
+✔ CRUD de cursos y errores JSON
+✔ CRUD de usuarios, búsqueda por DNI y errores JSON
+✔ CRUD de matrículas, populate, restricción 1:N e integridad referencial
+✔ Eliminación ordenada y rutas inexistentes/JSON inválido en API
+
+ℹ tests 6   ℹ pass 6   ℹ fail 0</pre>
+
+    <h3>Cumplimiento de los criterios RA7</h3>
+    <table>
+      <tr><th>Criterio</th><th>Evidencia en el proyecto</th></tr>
+      <tr><td><strong>a)</strong> Características y ámbito de los servicios web</td><td>API REST HTTP+JSON sin estado, versionada <code>/api/v2</code>, separada del SSR; memoria RA7.</td></tr>
+      <tr><td><strong>b)</strong> Ventajas para acceder a la lógica de negocio</td><td>Los servicios con validaciones y reglas 1:N se reutilizan desde SSR y CSR; un único punto de verdad.</td></tr>
+      <tr><td><strong>c)</strong> Tecnologías y protocolos implicados</td><td>HTTP, JSON, verbos, códigos de estado, cabeceras, Node/Express, MongoDB/Mongoose, CORS, OpenAPI, Insomnia, curl.</td></tr>
+      <tr><td><strong>d)</strong> Estándares y arquitecturas difundidos</td><td>REST, OpenAPI 3.0.3, Swagger UI, MVC por capas, errores uniformes y códigos HTTP estándar.</td></tr>
+      <tr><td><strong>e)</strong> Programación del servicio web</td><td>16 operaciones CRUD en JSON, controladores CSR, services, middlewares, <code>asyncHandler</code>, <code>ApiError</code>.</td></tr>
+      <tr><td><strong>f)</strong> Verificación del funcionamiento</td><td>6 bloques de tests automatizados + capturas reales de Swagger UI (páginas 6–8).</td></tr>
+      <tr><td><strong>g)</strong> Consumo del servicio web</td><td>Swagger <em>Try it out</em>, colección Insomnia, ejemplos <code>curl</code> y <code>fetch</code>.</td></tr>
+      <tr><td><strong>h)</strong> Documentación del servicio web</td><td>OpenAPI/Swagger, README, memoria RA7, colección Insomnia y este manual con capturas.</td></tr>
+    </table>
+    <div class="success">
+      <strong>Conclusión:</strong> el servicio web REST está implementado, es reutilizable por cualquier
+      cliente mediante protocolos estándar, está verificado con pruebas automatizadas y capturas reales de
+      ejecución, y está documentado de forma completa e interactiva con Swagger/OpenAPI 3.
+    </div>
+  </div>
+  <div class="page-footer"><span>aplicacion-cursos · Rama V2</span><span>Página 10 de 10</span></div>
+</section>
+
+</body>
+</html>
